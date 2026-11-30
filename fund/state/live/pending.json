@@ -1,42 +1,42 @@
 [
  {
-  "idea_id": "20261127-TXN",
+  "idea_id": "20261130-TXN",
   "ticker": "TXN",
   "direction": "LONG",
   "sector": "Information Technology",
   "pct_nav": 0.7483,
-  "price": 281.85,
-  "date_queued": "2026-11-27",
+  "price": 284.44,
+  "date_queued": "2026-11-30",
   "reasons": [
-   "analyst: 26.6% of the momentum comes from a single 19.4% move on 2026-04-23"
+   "analyst: Largest single-day move of 19.4% on 2026-04-23 accounts for 27% of the 12\u20111 momentum signal"
   ],
-  "thesis": "The screen flagged TXN because its 12\u2011month versus 1\u2011month momentum is extremely high (94.75%) and it is trading 6.27% above its 200\u2011day moving average, placing it in the 97th percentile of momentum across the universe. The thesis would work if that strong relative strength persists, allowing the stock to continue out\u2011performing its peers over the next few months.",
+  "thesis": "The screen flagged TXN because its 12\u2011month versus 1\u2011month price momentum is extremely high at 92.44% and it trades 7.12% above its 200\u2011day moving average, placing it in the 97th percentile of momentum across the universe. The trade would work if that relative strength persists, allowing the stock to continue out\u2011performing the market over the next three months.",
   "idea": {
-   "idea_id": "20261127-TXN",
+   "idea_id": "20261130-TXN",
    "ticker": "TXN",
    "direction": "LONG",
    "sector": "Information Technology"
   },
-  "token": "ffe77bcb8b5bff26"
+  "token": "fa5df66d1c8f06bb"
  },
  {
-  "idea_id": "20261127-BKNG",
-  "ticker": "BKNG",
+  "idea_id": "20261130-NOW",
+  "ticker": "NOW",
   "direction": "SHORT",
-  "sector": "Consumer Discretionary",
-  "pct_nav": 2.0424,
-  "price": 150.39,
-  "date_queued": "2026-11-27",
+  "sector": "Information Technology",
+  "pct_nav": 1.1396,
+  "price": 90.68,
+  "date_queued": "2026-11-30",
   "reasons": [
-   "analyst: share_of_momentum_from_one_day 0.358 indicates a single day's move accounts for over a third of the 12\u20111 momentum (largest_day_move -9.32%)"
+   "analyst: 82.4% of the 12\u20111 momentum comes from a single -26.95% drop on 2026\u201110\u201129"
   ],
-  "thesis": "The screen flagged BKNG because its 12\u2011month versus 1\u2011month momentum is sharply negative (-23.9%), the price sits 12.9% below its 200\u2011day moving average, and it ranks in the bottom 5% of momentum across the universe. The short thesis would play out if the down\u2011trend persists, pulling the stock further below the 200\u2011day average and keeping momentum weak.",
+  "thesis": "The screen flagged ServiceNow (NOW) due to its sharply negative 12\u2011month versus 1\u2011month momentum of \u201331.7% and a price 19.7% below its 200\u2011day moving average, placing it in the bottom 4% of momentum percentile. The short thesis would play out if the down\u2011trend persists and the stock continues to trade further below the 200\u2011day average.",
   "idea": {
-   "idea_id": "20261127-BKNG",
-   "ticker": "BKNG",
+   "idea_id": "20261130-NOW",
+   "ticker": "NOW",
    "direction": "SHORT",
-   "sector": "Consumer Discretionary"
+   "sector": "Information Technology"
   },
-  "token": "5ffa5fdcdfc11254"
+  "token": "bd7f6a69d3f72989"
  }
 ]
