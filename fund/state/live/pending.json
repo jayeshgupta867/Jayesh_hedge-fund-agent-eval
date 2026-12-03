@@ -1,62 +1,42 @@
 [
  {
-  "idea_id": "20261202-TXN",
+  "idea_id": "20261203-TXN",
   "ticker": "TXN",
   "direction": "LONG",
   "sector": "Information Technology",
-  "pct_nav": 0.7402,
-  "price": 284.85,
-  "date_queued": "2026-12-02",
+  "pct_nav": 0.7353,
+  "price": 294.63,
+  "date_queued": "2026-12-03",
   "reasons": [
-   "analyst: Momentum is 29.2% driven by a single 19.4% jump on 2026-04-23"
+   "analyst: 29.6% of momentum comes from a single day (19.4% move on 2026-04-23)"
   ],
-  "thesis": "The screen flagged TXN because its 12\u2011month versus 1\u2011month price momentum is exceptionally high (83.5%) and it trades above its 200\u2011day average, placing it in the 97th percentile of momentum across the universe. The thesis would play out if that price acceleration persists, keeping the stock above the 200\u2011day trend line and driving further upside.",
+  "thesis": "The screen flagged TXN because it exhibits exceptionally strong 12\u2011month versus 1\u2011month momentum (82.2% of its 12\u2011month range) and is trading 10.5% above its 200\u2011day moving average, placing it in the 97th percentile of momentum across the universe. The thesis would play out if this price strength and high relative momentum persist, driving further upside over the next few months.",
   "idea": {
-   "idea_id": "20261202-TXN",
+   "idea_id": "20261203-TXN",
    "ticker": "TXN",
    "direction": "LONG",
    "sector": "Information Technology"
   },
-  "token": "fbc0ef2339cf9342"
+  "token": "c5e671baca9e96db"
  },
  {
-  "idea_id": "20261202-LMT",
-  "ticker": "LMT",
-  "direction": "LONG",
-  "sector": "Industrials",
-  "pct_nav": 1.8132,
-  "price": 606.65,
-  "date_queued": "2026-12-02",
-  "reasons": [
-   "analyst: share_of_momentum_from_one_day 0.251 indicates 25% of the momentum stems from a single day"
-  ],
-  "thesis": "The screen flagged LMT because its 12\u2011month versus 1\u2011month momentum is exceptionally high at +49% and it trades 8.5% above its 200\u2011day moving average, placing it in the 91st percentile of momentum across the universe. The trade would work if the upward price trajectory continues, reinforcing the strong relative strength.",
-  "idea": {
-   "idea_id": "20261202-LMT",
-   "ticker": "LMT",
-   "direction": "LONG",
-   "sector": "Industrials"
-  },
-  "token": "982f2490ab44e46b"
- },
- {
-  "idea_id": "20261202-NOW",
+  "idea_id": "20261203-NOW",
   "ticker": "NOW",
   "direction": "SHORT",
   "sector": "Information Technology",
-  "pct_nav": 1.1499,
-  "price": 90.04,
-  "date_queued": "2026-12-02",
+  "pct_nav": 1.1734,
+  "price": 87.75,
+  "date_queued": "2026-12-03",
   "reasons": [
-   "analyst: 72% of the 12-1 momentum came from one day (-27.0% on 2026-10-29): likely an event, not a trend"
+   "analyst: share_of_momentum_from_one_day 0.761 indicates momentum driven by a single day"
   ],
-  "thesis": "The screen flagged NOW because its 12\u2011month versus 1\u2011month momentum is sharply negative (-35.5%), its price sits 20% below the 200\u2011day average, and it ranks in the bottom 5% of momentum across the universe. The short thesis would play out if the downtrend persists and volatility remains modest, keeping pressure on the stock.",
+  "thesis": "The screen flagged NOW because its 12\u2011month versus 1\u2011month momentum is sharply negative (-33.8%) and the stock trades about 22% below its 200\u2011day moving average, placing it in the bottom 5% of momentum percentiles. The short thesis would work if the down\u2011trend continues and volume stays modest, keeping price under pressure.",
   "idea": {
-   "idea_id": "20261202-NOW",
+   "idea_id": "20261203-NOW",
    "ticker": "NOW",
    "direction": "SHORT",
    "sector": "Information Technology"
   },
-  "token": "3351e8e26a6339cc"
+  "token": "b9782205078253e0"
  }
 ]
