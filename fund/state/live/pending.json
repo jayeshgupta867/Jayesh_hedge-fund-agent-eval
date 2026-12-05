@@ -1,42 +1,42 @@
 [
  {
-  "idea_id": "20261203-TXN",
+  "idea_id": "20261204-TXN",
   "ticker": "TXN",
   "direction": "LONG",
   "sector": "Information Technology",
-  "pct_nav": 0.7353,
-  "price": 294.63,
-  "date_queued": "2026-12-03",
+  "pct_nav": 0.7266,
+  "price": 282.19,
+  "date_queued": "2026-12-04",
   "reasons": [
-   "analyst: 29.6% of momentum comes from a single day (19.4% move on 2026-04-23)"
+   "analyst: 32% of the 12\u20111 momentum comes from a single 19.4% jump on 2026\u201104\u201123"
   ],
-  "thesis": "The screen flagged TXN because it exhibits exceptionally strong 12\u2011month versus 1\u2011month momentum (82.2% of its 12\u2011month range) and is trading 10.5% above its 200\u2011day moving average, placing it in the 97th percentile of momentum across the universe. The thesis would play out if this price strength and high relative momentum persist, driving further upside over the next few months.",
+  "thesis": "The screen flagged TXN because it is exhibiting exceptionally strong short\u2011term momentum (12\u2011month to 1\u2011month return of 74.3%) while already trading modestly above its 200\u2011day average and ranking in the 97th percentile of momentum across the universe. The thesis would play out if that price strength persists, supported by continued volume and sector\u2011wide demand, delivering the expected ~19% upside over the next three months.",
   "idea": {
-   "idea_id": "20261203-TXN",
+   "idea_id": "20261204-TXN",
    "ticker": "TXN",
    "direction": "LONG",
    "sector": "Information Technology"
   },
-  "token": "c5e671baca9e96db"
+  "token": "bac7d75682c64226"
  },
  {
-  "idea_id": "20261203-NOW",
+  "idea_id": "20261204-NOW",
   "ticker": "NOW",
   "direction": "SHORT",
   "sector": "Information Technology",
-  "pct_nav": 1.1734,
-  "price": 87.75,
-  "date_queued": "2026-12-03",
+  "pct_nav": 1.1711,
+  "price": 84.46,
+  "date_queued": "2026-12-04",
   "reasons": [
-   "analyst: share_of_momentum_from_one_day 0.761 indicates momentum driven by a single day"
+   "analyst: 74% of the 12-1 momentum came from one day (-27.0% on 2026-10-29): likely an event, not a trend"
   ],
-  "thesis": "The screen flagged NOW because its 12\u2011month versus 1\u2011month momentum is sharply negative (-33.8%) and the stock trades about 22% below its 200\u2011day moving average, placing it in the bottom 5% of momentum percentiles. The short thesis would work if the down\u2011trend continues and volume stays modest, keeping price under pressure.",
+  "thesis": "The screen flagged NOW due to its sharply negative 12\u2011month versus 1\u2011month momentum (-34.7%), price 25% below its 200\u2011day average and a momentum percentile in the bottom 5% of the universe. The short thesis would play out if the downtrend persists and the stock continues to trade further below the 200\u2011day moving average.",
   "idea": {
-   "idea_id": "20261203-NOW",
+   "idea_id": "20261204-NOW",
    "ticker": "NOW",
    "direction": "SHORT",
    "sector": "Information Technology"
   },
-  "token": "b9782205078253e0"
+  "token": "840408a928c309ca"
  }
 ]
