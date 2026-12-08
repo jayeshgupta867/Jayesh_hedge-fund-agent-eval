@@ -39,3 +39,5 @@ date,ticker,action,direction,shares,price,notional,cost,reason,idea_id
 2026-12-03,LMT,BUY,LONG,29.32,618.28,18125.49,18.32,standing rules: memo and book checks passed,20261203-LMT
 2026-12-03,SPY,HEDGE REDUCE,LONG,68.93,739.18,-50951.09,50.95,hedge: beta-adjusted net -1.1% → +0% target,HEDGE
 2026-12-04,PM,BUY,LONG,119.9,190.62,22855.48,23.03,standing rules: memo and book checks passed,20261204-PM
+2026-12-07,MO,BUY,LONG,169.58,79.22,13434.01,13.53,standing rules: memo and book checks passed,20261207-MO
+2026-12-07,GILD,BUY,LONG,64.15,173.35,11119.58,11.18,standing rules: memo and book checks passed,20261207-GILD
