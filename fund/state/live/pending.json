@@ -1,42 +1,42 @@
 [
  {
-  "idea_id": "20261208-TXN",
+  "idea_id": "20261209-TXN",
   "ticker": "TXN",
   "direction": "LONG",
   "sector": "Information Technology",
-  "pct_nav": 0.7226,
-  "price": 276.17,
-  "date_queued": "2026-12-08",
+  "pct_nav": 0.7194,
+  "price": 284.52,
+  "date_queued": "2026-12-09",
   "reasons": [
-   "analyst: 40.4% of the 12\u20111 momentum stems from a single 19.43% jump on 2026\u201104\u201123"
+   "analyst: One day contributed 34.6% of momentum with a 19.4% jump on 2026-04-23"
   ],
-  "thesis": "The screen flagged TXN because its 12\u2011month versus 1\u2011month price momentum is exceptionally high at 55.2% and it is trading 3.2% above its 200\u2011day moving average, placing it in the 97th percentile of momentum across the universe. The thesis would work if that strong relative strength persists, driving further price appreciation over the next three months.",
+  "thesis": "The screen flagged TXN because its 12\u2011month versus 1\u2011month momentum is +67% and it sits 6.2% above its 200\u2011day moving average, placing it in the 97th percentile of momentum across the universe. The trade would work if the upward price trajectory continues, sustaining high relative strength over the next three months.",
   "idea": {
-   "idea_id": "20261208-TXN",
+   "idea_id": "20261209-TXN",
    "ticker": "TXN",
    "direction": "LONG",
    "sector": "Information Technology"
   },
-  "token": "c825683e60df8453"
+  "token": "d528424d65cb8708"
  },
  {
-  "idea_id": "20261208-NOW",
+  "idea_id": "20261209-NOW",
   "ticker": "NOW",
   "direction": "SHORT",
   "sector": "Information Technology",
-  "pct_nav": 1.1746,
-  "price": 86.17,
-  "date_queued": "2026-12-08",
+  "pct_nav": 1.1728,
+  "price": 83.98,
+  "date_queued": "2026-12-09",
   "reasons": [
-   "analyst: 60.8% of the 12\u20111 momentum stems from a single day (largest day -26.95% on 2026-10-29)"
+   "analyst: 61.9% of momentum comes from a single day, including a -26.95% move on 2026-10-29"
   ],
-  "thesis": "The screen flagged ServiceNow (NOW) due to its steep 12\u2011month to 1\u2011month momentum decline of \u201340.3% and price sitting 23.3% below its 200\u2011day moving average, placing it in the bottom 3% of momentum percentile. The short thesis would play out if the down\u2011trend persists and the stock continues to underperform its peers.",
+  "thesis": "The screen flagged NOW because its 12\u2011month versus 1\u2011month momentum is sharply negative (-39.8%), its price sits 25.2% below the 200\u2011day average, and it ranks in the bottom 3% of momentum across the universe. The short thesis would play out if the stock continues to underperform and slides further below its long\u2011term trend line.",
   "idea": {
-   "idea_id": "20261208-NOW",
+   "idea_id": "20261209-NOW",
    "ticker": "NOW",
    "direction": "SHORT",
    "sector": "Information Technology"
   },
-  "token": "96e8a4f9ed34a55d"
+  "token": "66312b4742aabe6c"
  }
 ]
