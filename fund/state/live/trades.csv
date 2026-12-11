@@ -41,3 +41,4 @@ date,ticker,action,direction,shares,price,notional,cost,reason,idea_id
 2026-12-04,PM,BUY,LONG,119.9,190.62,22855.48,23.03,standing rules: memo and book checks passed,20261204-PM
 2026-12-07,MO,BUY,LONG,169.58,79.22,13434.01,13.53,standing rules: memo and book checks passed,20261207-MO
 2026-12-07,GILD,BUY,LONG,64.15,173.35,11119.58,11.18,standing rules: memo and book checks passed,20261207-GILD
+2026-12-10,LLY,BUY,LONG,7.22,1369.98,9887.99,9.92,standing rules: memo and book checks passed,20261210-LLY

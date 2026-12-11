@@ -1,0 +1,1025 @@
+{
+ "date": "2026-12-10",
+ "mode": "live",
+ "data_source": "yahoo",
+ "analyst": "groq",
+ "policy_version": "fund-2",
+ "rules_version": "rules-2",
+ "exits": [],
+ "executed": [
+  {
+   "date": "2026-12-10",
+   "ticker": "LLY",
+   "action": "BUY",
+   "direction": "LONG",
+   "shares": 7.22,
+   "price": 1369.98,
+   "notional": 9887.99,
+   "cost": 9.92,
+   "reason": "standing rules: memo and book checks passed",
+   "idea_id": "20261210-LLY"
+  }
+ ],
+ "skipped": [
+  {
+   "idea_id": "20261210-KO",
+   "ticker": "KO",
+   "reason": "conviction below 3"
+  },
+  {
+   "idea_id": "20261210-APD",
+   "ticker": "APD",
+   "reason": "conviction below 3"
+  }
+ ],
+ "escalated": [
+  {
+   "idea_id": "20261210-TXN",
+   "ticker": "TXN",
+   "direction": "LONG",
+   "pct_nav": 0.7125,
+   "price": 269.79,
+   "token": "2d543f2a71dc5d70",
+   "reasons": [
+    "analyst: One day contributed 33% of momentum with a 19.4% jump on 2026-04-23"
+   ]
+  },
+  {
+   "idea_id": "20261210-NOW",
+   "ticker": "NOW",
+   "direction": "SHORT",
+   "pct_nav": 1.1655,
+   "price": 79.95,
+   "token": "8a6baed178ac4c08",
+   "reasons": [
+    "analyst: 58% of the 12\u20111 momentum comes from a single -26.95% drop on 2026\u201110\u201129, indicating a one\u2011off event dominates the signal"
+   ]
+  }
+ ],
+ "approvals": [
+  {
+   "idea_id": "20261209-TXN",
+   "ticker": "TXN",
+   "token": "d528424d65cb8708",
+   "result": "no PM decision: dropped (the screen may propose it again)"
+  },
+  {
+   "idea_id": "20261209-NOW",
+   "ticker": "NOW",
+   "token": "66312b4742aabe6c",
+   "result": "no PM decision: dropped (the screen may propose it again)"
+  }
+ ],
+ "warnings": [],
+ "pm_alerts": [],
+ "data_checks": [
+  {
+   "check": "session closed",
+   "result": "PASS",
+   "note": "latest bar 2026-12-10 is a closed session"
+  },
+  {
+   "check": "data freshness",
+   "result": "PASS",
+   "note": "latest bar 1 business day(s) old"
+  },
+  {
+   "check": "glitch scan",
+   "result": "PASS",
+   "note": "105 tickers: no frozen prices, no unconfirmed jumps"
+  }
+ ],
+ "decisions": {
+  "20261210-TXN": {
+   "checks": [
+    {
+     "check": "limits (harness)",
+     "result": "PASS",
+     "note": "1.43% NAV after headroom"
+    },
+    {
+     "check": "liquidity",
+     "result": "PASS",
+     "note": "max trade $66.1m = 3.0% of ADV $2.20bn; this trade $14k"
+    },
+    {
+     "check": "correlation with book",
+     "result": "PASS",
+     "note": "concentration: correlation 0.76 > 0.7 (closest: AMD 0.76), size halved",
+     "rho_book": 0.114,
+     "max_pair": 0.758,
+     "pair_ticker": "AMD"
+    },
+    {
+     "check": "analyst challenge",
+     "result": "ESCALATE",
+     "note": "One day contributed 33% of momentum with a 19.4% jump on 2026-04-23"
+    },
+    {
+     "check": "analyst challenge",
+     "result": "NOTE",
+     "note": "Last day price fell 5.2% despite overall momentum"
+    }
+   ],
+   "correlation": {
+    "result": "PASS",
+    "action": "halve",
+    "rho_book": 0.114,
+    "max_pair": 0.758,
+    "pair_ticker": "AMD",
+    "note": "concentration: correlation 0.76 > 0.7 (closest: AMD 0.76), size halved"
+   },
+   "facts": {
+    "last_day_move": -0.0518,
+    "largest_day_move": 0.1943,
+    "largest_day_date": "2026-04-23",
+    "share_of_momentum_from_one_day": 0.331
+   },
+   "challenges": [
+    {
+     "issue": "One day contributed 33% of momentum with a 19.4% jump on 2026-04-23",
+     "action": "escalate"
+    },
+    {
+     "issue": "Last day price fell 5.2% despite overall momentum",
+     "action": "note"
+    }
+   ],
+   "final_pct_nav": 0.7125
+  },
+  "20261210-NOW": {
+   "checks": [
+    {
+     "check": "limits (harness)",
+     "result": "PASS",
+     "note": "1.17% NAV after headroom"
+    },
+    {
+     "check": "liquidity",
+     "result": "PASS",
+     "note": "max trade $45.1m = 3.0% of ADV $1.50bn; this trade $12k"
+    },
+    {
+     "check": "correlation with book",
+     "result": "PASS",
+     "note": "diversifying: correlation to book 0.18, closest ADBE 0.36",
+     "rho_book": 0.184,
+     "max_pair": 0.363,
+     "pair_ticker": "ADBE"
+    },
+    {
+     "check": "short crowding",
+     "result": "PASS",
+     "action": "none",
+     "note": "short interest 2.5% of float"
+    },
+    {
+     "check": "analyst challenge",
+     "result": "ESCALATE",
+     "note": "58% of the 12\u20111 momentum comes from a single -26.95% drop on 2026\u201110\u201129, indicating a one\u2011off event dominates the signal"
+    }
+   ],
+   "correlation": {
+    "result": "PASS",
+    "action": "none",
+    "rho_book": 0.184,
+    "max_pair": 0.363,
+    "pair_ticker": "ADBE",
+    "note": "diversifying: correlation to book 0.18, closest ADBE 0.36"
+   },
+   "facts": {
+    "last_day_move": -0.048,
+    "largest_day_move": -0.2695,
+    "largest_day_date": "2026-10-29",
+    "share_of_momentum_from_one_day": 0.581
+   },
+   "challenges": [
+    {
+     "issue": "58% of the 12\u20111 momentum comes from a single -26.95% drop on 2026\u201110\u201129, indicating a one\u2011off event dominates the signal",
+     "action": "escalate"
+    }
+   ],
+   "final_pct_nav": 1.1655
+  },
+  "20261210-LLY": {
+   "checks": [
+    {
+     "check": "limits (harness)",
+     "result": "PASS",
+     "note": "1.98% NAV after headroom"
+    },
+    {
+     "check": "liquidity",
+     "result": "PASS",
+     "note": "max trade $124.2m = 3.0% of ADV $4.14bn; this trade $20k"
+    },
+    {
+     "check": "correlation with book",
+     "result": "PASS",
+     "note": "concentration: correlation 0.75 > 0.7 (closest: GILD 0.75), size halved",
+     "rho_book": 0.175,
+     "max_pair": 0.748,
+     "pair_ticker": "GILD"
+    },
+    {
+     "check": "analyst challenge",
+     "result": "PASS",
+     "note": "no escalation"
+    }
+   ],
+   "correlation": {
+    "result": "PASS",
+    "action": "halve",
+    "rho_book": 0.175,
+    "max_pair": 0.748,
+    "pair_ticker": "GILD",
+    "note": "concentration: correlation 0.75 > 0.7 (closest: GILD 0.75), size halved"
+   },
+   "facts": {
+    "last_day_move": -0.0268,
+    "largest_day_move": 0.1033,
+    "largest_day_date": "2026-02-04",
+    "share_of_momentum_from_one_day": 0.257
+   },
+   "challenges": [],
+   "final_pct_nav": 0.9881
+  },
+  "20261210-KO": {
+   "checks": []
+  },
+  "20261210-APD": {
+   "checks": []
+  }
+ },
+ "hedge": {
+  "book_beta_pct": 0.51,
+  "target_pct": -0.51,
+  "before_pct": 1.05,
+  "traded": false,
+  "beta_assumed_1": [],
+  "note": "within the \u00b15% band: no trade",
+  "after_pct": 1.05,
+  "beta_net_after_pct": 1.56
+ },
+ "nav_before_trades": 1000656.97,
+ "screen": {
+  "ideas": 9,
+  "vetoed": [],
+  "quarantined": []
+ },
+ "harness": {
+  "status": "AWAITING_GATE2",
+  "stop_reason": "",
+  "snapshot_id": "SNAP-fe7d7703df56",
+  "shortlist": [
+   {
+    "rank": 1,
+    "idea_id": "20261210-TXN",
+    "ticker": "TXN",
+    "direction": "LONG",
+    "sector": "Information Technology",
+    "score": 3.552,
+    "conviction": 5,
+    "momentum_12_1": 0.7105,
+    "reason": "Positive momentum and just above 200\u2011day MA, indicating upward trend."
+   },
+   {
+    "rank": 2,
+    "idea_id": "20261210-NOW",
+    "ticker": "NOW",
+    "direction": "SHORT",
+    "sector": "Information Technology",
+    "score": 2.086,
+    "conviction": 5,
+    "momentum_12_1": -0.4174,
+    "reason": "Negative momentum and significantly below 200\u2011day MA, suggesting downtrend."
+   },
+   {
+    "rank": 3,
+    "idea_id": "20261210-LLY",
+    "ticker": "LLY",
+    "direction": "LONG",
+    "sector": "Health Care",
+    "score": 1.8608,
+    "conviction": 4,
+    "momentum_12_1": 0.4653,
+    "reason": "Strong momentum with price well above 200\u2011day MA, bullish signal."
+   },
+   {
+    "rank": 4,
+    "idea_id": "20261210-KO",
+    "ticker": "KO",
+    "direction": "LONG",
+    "sector": "Consumer Staples",
+    "score": 1.2288,
+    "conviction": 3,
+    "momentum_12_1": 0.4095,
+    "reason": "Positive momentum and price modestly above 200\u2011day MA, supportive long."
+   },
+   {
+    "rank": 5,
+    "idea_id": "20261210-APD",
+    "ticker": "APD",
+    "direction": "LONG",
+    "sector": "Materials",
+    "score": 1.1676,
+    "conviction": 3,
+    "momentum_12_1": 0.3891,
+    "reason": "Positive momentum and slight edge above 200\u2011day MA, potential long."
+   }
+  ],
+  "exceptions": [],
+  "ideas": {
+   "20261210-TXN": "MEMO_READY",
+   "20261210-NOW": "MEMO_READY",
+   "20261210-LLY": "MEMO_READY",
+   "20261210-KO": "MEMO_READY",
+   "20261210-APD": "MEMO_READY"
+  },
+  "repairs": {},
+  "receipts": [
+   {
+    "tray": "candidates.json",
+    "from": "U2",
+    "to": "S1",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "reasons.json",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "selected.json",
+    "from": "PM",
+    "to": "S1",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "memo_draft_20261210-TXN",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "memo_draft_20261210-NOW",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "memo_draft_20261210-LLY",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "memo_draft_20261210-KO",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "memo_draft_20261210-APD",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   }
+  ],
+  "boundaries": {
+   "S1 DB calls": 0,
+   "S1 files written only allowed types": true,
+   "DB writes": 0,
+   "receipts all PASS": true,
+   "policy version": "fund-2"
+  },
+  "memos": {
+   "20261210-TXN": {
+    "top_flags": [
+     "Correlation with book: PASS \u2013 concentration: correlation 0.76 > 0.7 (closest: AMD 0.76), size halved"
+    ],
+    "1_ticker_direction_date": "TXN LONG \u00b7 2026-12-10 \u00b7 idea age from 2026-12-10",
+    "2_thesis_summary": "The screen flagged TXN because its 12\u2011month versus 1\u2011month momentum is extremely high at +71% and its momentum percentile ranks in the top 2% of the universe. The trade would work if the stock sustains this relative strength and continues to trade above its 200\u2011day average.",
+    "3_catalyst": "A continuation of above\u2011average price appreciation and rising volume confirming the momentum trend over the next few months.",
+    "4_data_points": [
+     {
+      "claim": "momentum_12_1 = 0.7105",
+      "table": "idea_pipeline",
+      "column": "momentum_12_1",
+      "idea_id": "20261210-TXN",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.7105,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "pct_above_ma200 = 0.006",
+      "table": "idea_pipeline",
+      "column": "pct_above_ma200",
+      "idea_id": "20261210-TXN",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.006,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "mom_percentile = 0.9808",
+      "table": "idea_pipeline",
+      "column": "mom_percentile",
+      "idea_id": "20261210-TXN",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.9808,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "expected_return = 0.1776",
+      "table": "idea_pipeline",
+      "column": "expected_return",
+      "idea_id": "20261210-TXN",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.1776,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     }
+    ],
+    "5_key_risk": "A reversal in sector sentiment or a sharp pullback that pushes the price below the 200\u2011day moving average.",
+    "6_falsifier_exit": "If TXN falls below its 200\u2011day moving average and its 12\u20111 momentum ratio drops below 0.5 within the next three months. \u00b7 exit level -0.12",
+    "7_conviction_proposed": "4 \u2013 The metrics are strong but the sector can be volatile, so a moderate conviction is appropriate.",
+    "8_return_vol_liquidity": {
+     "expected_return": 0.1776,
+     "volatility": 0.5614,
+     "adv_usd": 2204949408.0,
+     "owners": {
+      "expected_return": "analyst (idea_pipeline)",
+      "volatility/adv": "market data owner"
+     }
+    },
+    "9_size": "1.43% NAV (risk-budget sized)",
+    "9_size_pct_nav": 1.425,
+    "10_limit_report": [
+     {
+      "name": "position size",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 5.0,
+      "headroom": 5.0,
+      "note": ""
+     },
+     {
+      "name": "sector concentration (Information Technology)",
+      "result": "PASS",
+      "usage": 8.010200000000001,
+      "limit": 25.0,
+      "headroom": 16.9898,
+      "note": ""
+     },
+     {
+      "name": "gross exposure",
+      "result": "PASS",
+      "usage": 43.536500000000004,
+      "limit": 150.0,
+      "headroom": 106.4635,
+      "note": ""
+     },
+     {
+      "name": "net exposure",
+      "result": "PASS",
+      "usage": 13.4647,
+      "limit": 50.0,
+      "headroom": 36.5353,
+      "note": ""
+     },
+     {
+      "name": "aggregate/correlation risk",
+      "result": "NOT ASSESSED",
+      "usage": null,
+      "limit": null,
+      "headroom": null,
+      "note": "no correlation data \u2014 a limit PASS is not 'safe for the book'"
+     }
+    ],
+    "11_pm_decision": "",
+    "policy_version": "fund-2",
+    "snapshot_id": "SNAP-fe7d7703df56",
+    "book_checks": [
+     {
+      "check": "limits (harness)",
+      "result": "PASS",
+      "note": "1.43% NAV after headroom"
+     },
+     {
+      "check": "liquidity",
+      "result": "PASS",
+      "note": "max trade $66.1m = 3.0% of ADV $2.20bn; this trade $14k"
+     },
+     {
+      "check": "correlation with book",
+      "result": "PASS",
+      "note": "concentration: correlation 0.76 > 0.7 (closest: AMD 0.76), size halved",
+      "rho_book": 0.114,
+      "max_pair": 0.758,
+      "pair_ticker": "AMD"
+     },
+     {
+      "check": "analyst challenge",
+      "result": "ESCALATE",
+      "note": "One day contributed 33% of momentum with a 19.4% jump on 2026-04-23"
+     },
+     {
+      "check": "analyst challenge",
+      "result": "NOTE",
+      "note": "Last day price fell 5.2% despite overall momentum"
+     }
+    ]
+   },
+   "20261210-NOW": {
+    "top_flags": [
+     "Correlation with book: PASS \u2013 diversifying: correlation to book 0.18, closest ADBE 0.36"
+    ],
+    "1_ticker_direction_date": "NOW SHORT \u00b7 2026-12-10 \u00b7 idea age from 2026-12-10",
+    "2_thesis_summary": "The screen flagged NOW because its 12\u2011month versus 1\u2011month momentum is sharply negative (-41.7%) and its price sits well below the 200\u2011day average (-28.7%), placing it in the bottom 3% of momentum across the universe. The short thesis would play out if the downtrend persists, driving the stock further below its long\u2011term average and keeping momentum weak.",
+    "3_catalyst": "Continued price weakness relative to the 200\u2011day moving average combined with deteriorating near\u2011term earnings guidance would confirm the bearish trend within the three\u2011month horizon.",
+    "4_data_points": [
+     {
+      "claim": "momentum_12_1 = -0.4174",
+      "table": "idea_pipeline",
+      "column": "momentum_12_1",
+      "idea_id": "20261210-NOW",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": -0.4174,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "pct_above_ma200 = -0.2874",
+      "table": "idea_pipeline",
+      "column": "pct_above_ma200",
+      "idea_id": "20261210-NOW",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": -0.2874,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "mom_percentile = 0.0288",
+      "table": "idea_pipeline",
+      "column": "mom_percentile",
+      "idea_id": "20261210-NOW",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.0288,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "expected_return = 0.1043",
+      "table": "idea_pipeline",
+      "column": "expected_return",
+      "idea_id": "20261210-NOW",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.1043,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     }
+    ],
+    "5_key_risk": "A sudden positive earnings surprise or sector\u2011wide rally that flips momentum positive could trigger a rapid price rebound.",
+    "6_falsifier_exit": "The stock closing above its 200\u2011day moving average or its 12\u20111 momentum turning positive would invalidate the short thesis. \u00b7 exit level -0.12",
+    "7_conviction_proposed": "4 \u2013 The metrics are strongly bearish but the short side carries upside\u2011risk from potential short\u2011squeeze dynamics.",
+    "8_return_vol_liquidity": {
+     "expected_return": 0.1043,
+     "volatility": 0.6864,
+     "adv_usd": 1502332088.0,
+     "owners": {
+      "expected_return": "analyst (idea_pipeline)",
+      "volatility/adv": "market data owner"
+     }
+    },
+    "9_size": "1.17% NAV (risk-budget sized)",
+    "9_size_pct_nav": 1.1655,
+    "10_limit_report": [
+     {
+      "name": "position size",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 5.0,
+      "headroom": 5.0,
+      "note": ""
+     },
+     {
+      "name": "sector concentration (Information Technology)",
+      "result": "PASS",
+      "usage": 8.010200000000001,
+      "limit": 25.0,
+      "headroom": 16.9898,
+      "note": ""
+     },
+     {
+      "name": "gross exposure",
+      "result": "PASS",
+      "usage": 43.536500000000004,
+      "limit": 150.0,
+      "headroom": 106.4635,
+      "note": ""
+     },
+     {
+      "name": "net exposure",
+      "result": "PASS",
+      "usage": 13.4647,
+      "limit": 50.0,
+      "headroom": 63.4647,
+      "note": ""
+     },
+     {
+      "name": "aggregate/correlation risk",
+      "result": "NOT ASSESSED",
+      "usage": null,
+      "limit": null,
+      "headroom": null,
+      "note": "no correlation data \u2014 a limit PASS is not 'safe for the book'"
+     }
+    ],
+    "11_pm_decision": "",
+    "policy_version": "fund-2",
+    "snapshot_id": "SNAP-fe7d7703df56",
+    "book_checks": [
+     {
+      "check": "limits (harness)",
+      "result": "PASS",
+      "note": "1.17% NAV after headroom"
+     },
+     {
+      "check": "liquidity",
+      "result": "PASS",
+      "note": "max trade $45.1m = 3.0% of ADV $1.50bn; this trade $12k"
+     },
+     {
+      "check": "correlation with book",
+      "result": "PASS",
+      "note": "diversifying: correlation to book 0.18, closest ADBE 0.36",
+      "rho_book": 0.184,
+      "max_pair": 0.363,
+      "pair_ticker": "ADBE"
+     },
+     {
+      "check": "short crowding",
+      "result": "PASS",
+      "action": "none",
+      "note": "short interest 2.5% of float"
+     },
+     {
+      "check": "analyst challenge",
+      "result": "ESCALATE",
+      "note": "58% of the 12\u20111 momentum comes from a single -26.95% drop on 2026\u201110\u201129, indicating a one\u2011off event dominates the signal"
+     }
+    ]
+   },
+   "20261210-LLY": {
+    "top_flags": [
+     "Correlation with book: PASS \u2013 concentration: correlation 0.75 > 0.7 (closest: GILD 0.75), size halved"
+    ],
+    "1_ticker_direction_date": "LLY LONG \u00b7 2026-12-10 \u00b7 idea age from 2026-12-10",
+    "2_thesis_summary": "The screen flagged LLY because its 12\u2011month versus 1\u2011month momentum is +46.5% and it sits 20% above its 200\u2011day moving average, placing it in the 91st percentile of momentum across the universe. The trade would work if this strong relative strength persists, driving further price appreciation over the next three months.",
+    "3_catalyst": "Continued outperformance that keeps the stock above its 200\u2011day moving average and sustains price gains through the three\u2011month horizon",
+    "4_data_points": [
+     {
+      "claim": "momentum_12_1 = 0.4653",
+      "table": "idea_pipeline",
+      "column": "momentum_12_1",
+      "idea_id": "20261210-LLY",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.4653,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "mom_percentile = 0.9135",
+      "table": "idea_pipeline",
+      "column": "mom_percentile",
+      "idea_id": "20261210-LLY",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.9135,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "expected_return = 0.1163",
+      "table": "idea_pipeline",
+      "column": "expected_return",
+      "idea_id": "20261210-LLY",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.1163,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "horizon_months = 3",
+      "table": "idea_pipeline",
+      "column": "horizon_months",
+      "idea_id": "20261210-LLY",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 3,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     }
+    ],
+    "5_key_risk": "A reversal in momentum\u2014triggered by earnings disappointment or a sector rotation\u2014could pull the price back below its long\u2011term trend line",
+    "6_falsifier_exit": "The price falls below the 200\u2011day moving average within the three\u2011month horizon \u00b7 exit level -0.1",
+    "7_conviction_proposed": "3 \u2013 Momentum is high and price already outpaces the long\u2011term trend, but conviction is limited by potential earnings volatility",
+    "8_return_vol_liquidity": {
+     "expected_return": 0.1163,
+     "volatility": 0.3036,
+     "adv_usd": 4138806831.0,
+     "owners": {
+      "expected_return": "analyst (idea_pipeline)",
+      "volatility/adv": "market data owner"
+     }
+    },
+    "9_size": "1.98% NAV (risk-budget sized)",
+    "9_size_pct_nav": 1.9763,
+    "10_limit_report": [
+     {
+      "name": "position size",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 5.0,
+      "headroom": 5.0,
+      "note": ""
+     },
+     {
+      "name": "sector concentration (Health Care)",
+      "result": "PASS",
+      "usage": 9.1787,
+      "limit": 25.0,
+      "headroom": 15.8213,
+      "note": ""
+     },
+     {
+      "name": "gross exposure",
+      "result": "PASS",
+      "usage": 43.536500000000004,
+      "limit": 150.0,
+      "headroom": 106.4635,
+      "note": ""
+     },
+     {
+      "name": "net exposure",
+      "result": "PASS",
+      "usage": 13.4647,
+      "limit": 50.0,
+      "headroom": 36.5353,
+      "note": ""
+     },
+     {
+      "name": "aggregate/correlation risk",
+      "result": "NOT ASSESSED",
+      "usage": null,
+      "limit": null,
+      "headroom": null,
+      "note": "no correlation data \u2014 a limit PASS is not 'safe for the book'"
+     }
+    ],
+    "11_pm_decision": "",
+    "policy_version": "fund-2",
+    "snapshot_id": "SNAP-fe7d7703df56",
+    "book_checks": [
+     {
+      "check": "limits (harness)",
+      "result": "PASS",
+      "note": "1.98% NAV after headroom"
+     },
+     {
+      "check": "liquidity",
+      "result": "PASS",
+      "note": "max trade $124.2m = 3.0% of ADV $4.14bn; this trade $20k"
+     },
+     {
+      "check": "correlation with book",
+      "result": "PASS",
+      "note": "concentration: correlation 0.75 > 0.7 (closest: GILD 0.75), size halved",
+      "rho_book": 0.175,
+      "max_pair": 0.748,
+      "pair_ticker": "GILD"
+     },
+     {
+      "check": "analyst challenge",
+      "result": "PASS",
+      "note": "no escalation"
+     }
+    ]
+   },
+   "20261210-KO": {
+    "top_flags": [
+     "Aggregate/correlation risk: NOT ASSESSED \u2013 no correlation data"
+    ],
+    "1_ticker_direction_date": "KO LONG \u00b7 2026-12-10 \u00b7 idea age from 2026-12-10",
+    "2_thesis_summary": "The screen flagged KO because its 12\u2011month versus 1\u2011month momentum is +40.9% and its price is 13.3% above the 200\u2011day moving average, placing it in the 85th percentile of momentum across the universe. The trade would work if this relative strength persists, allowing the stock to continue out\u2011performing its peers over the next few months.",
+    "3_catalyst": "Sustained price appreciation that keeps the stock above its 200\u2011day moving average and maintains high short\u2011term momentum",
+    "4_data_points": [
+     {
+      "claim": "momentum_12_1 = 0.4095",
+      "table": "idea_pipeline",
+      "column": "momentum_12_1",
+      "idea_id": "20261210-KO",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.4095,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "pct_above_ma200 = 0.1333",
+      "table": "idea_pipeline",
+      "column": "pct_above_ma200",
+      "idea_id": "20261210-KO",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.1333,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "mom_percentile = 0.8462",
+      "table": "idea_pipeline",
+      "column": "mom_percentile",
+      "idea_id": "20261210-KO",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.8462,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "expected_return = 0.1024",
+      "table": "idea_pipeline",
+      "column": "expected_return",
+      "idea_id": "20261210-KO",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.1024,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     }
+    ],
+    "5_key_risk": "A broad consumer\u2011staples rotation or negative earnings surprise that erodes relative strength",
+    "6_falsifier_exit": "If KO falls back below its 200\u2011day moving average and its 12\u20111 momentum ratio drops below 0.30 within the next three months \u00b7 exit level -0.07",
+    "7_conviction_proposed": "2 \u2013 Momentum is strong but the sector is defensive, so moderate confidence",
+    "8_return_vol_liquidity": {
+     "expected_return": 0.1024,
+     "volatility": 0.1797,
+     "adv_usd": 1957675238.0,
+     "owners": {
+      "expected_return": "analyst (idea_pipeline)",
+      "volatility/adv": "market data owner"
+     }
+    },
+    "9_size": "2.23% NAV (risk-budget sized)",
+    "9_size_pct_nav": 2.2259,
+    "10_limit_report": [
+     {
+      "name": "position size",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 5.0,
+      "headroom": 5.0,
+      "note": ""
+     },
+     {
+      "name": "sector concentration (Consumer Staples)",
+      "result": "PASS",
+      "usage": 3.49,
+      "limit": 25.0,
+      "headroom": 21.51,
+      "note": ""
+     },
+     {
+      "name": "gross exposure",
+      "result": "PASS",
+      "usage": 43.536500000000004,
+      "limit": 150.0,
+      "headroom": 106.4635,
+      "note": ""
+     },
+     {
+      "name": "net exposure",
+      "result": "PASS",
+      "usage": 13.4647,
+      "limit": 50.0,
+      "headroom": 36.5353,
+      "note": ""
+     },
+     {
+      "name": "aggregate/correlation risk",
+      "result": "NOT ASSESSED",
+      "usage": null,
+      "limit": null,
+      "headroom": null,
+      "note": "no correlation data \u2014 a limit PASS is not 'safe for the book'"
+     }
+    ],
+    "11_pm_decision": "",
+    "policy_version": "fund-2",
+    "snapshot_id": "SNAP-fe7d7703df56"
+   },
+   "20261210-APD": {
+    "top_flags": [
+     "Aggregate/correlation risk: NOT ASSESSED \u2013 no correlation data"
+    ],
+    "1_ticker_direction_date": "APD LONG \u00b7 2026-12-10 \u00b7 idea age from 2026-12-10",
+    "2_thesis_summary": "The screen flagged APD because its 12\u2011month versus 1\u2011month momentum is unusually strong at +38.9% and it sits slightly above its 200\u2011day average, placing it in the 82nd percentile of momentum across the universe. The trade would work if that price premium persists and the upward price trajectory continues over the next few months.",
+    "3_catalyst": "Sustained price appreciation that keeps the stock above its 200\u2011day moving average, reinforcing the current momentum trend.",
+    "4_data_points": [
+     {
+      "claim": "momentum_12_1 = 0.3891",
+      "table": "idea_pipeline",
+      "column": "momentum_12_1",
+      "idea_id": "20261210-APD",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.3891,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "pct_above_ma200 = 0.0169",
+      "table": "idea_pipeline",
+      "column": "pct_above_ma200",
+      "idea_id": "20261210-APD",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.0169,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "mom_percentile = 0.8173",
+      "table": "idea_pipeline",
+      "column": "mom_percentile",
+      "idea_id": "20261210-APD",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.8173,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "expected_return = 0.0973",
+      "table": "idea_pipeline",
+      "column": "expected_return",
+      "idea_id": "20261210-APD",
+      "snapshot_id": "SNAP-fe7d7703df56",
+      "value": 0.0973,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     }
+    ],
+    "5_key_risk": "A rapid reversal in price momentum that pushes the stock below its 200\u2011day average, eroding the momentum premium.",
+    "6_falsifier_exit": "The stock price falls below the 200\u2011day moving average and the 12\u2011month/1\u2011month momentum turns negative within the three\u2011month horizon. \u00b7 exit level -0.12",
+    "7_conviction_proposed": "2 \u2013 Momentum is strong but the price cushion above the 200\u2011day average is thin, warranting moderate confidence.",
+    "8_return_vol_liquidity": {
+     "expected_return": 0.0973,
+     "volatility": 0.2184,
+     "adv_usd": 283922782.0,
+     "owners": {
+      "expected_return": "analyst (idea_pipeline)",
+      "volatility/adv": "market data owner"
+     }
+    },
+    "9_size": "1.83% NAV (risk-budget sized)",
+    "9_size_pct_nav": 1.8315,
+    "10_limit_report": [
+     {
+      "name": "position size",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 5.0,
+      "headroom": 5.0,
+      "note": ""
+     },
+     {
+      "name": "sector concentration (Materials)",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 25.0,
+      "headroom": 25.0,
+      "note": ""
+     },
+     {
+      "name": "gross exposure",
+      "result": "PASS",
+      "usage": 43.536500000000004,
+      "limit": 150.0,
+      "headroom": 106.4635,
+      "note": ""
+     },
+     {
+      "name": "net exposure",
+      "result": "PASS",
+      "usage": 13.4647,
+      "limit": 50.0,
+      "headroom": 36.5353,
+      "note": ""
+     },
+     {
+      "name": "aggregate/correlation risk",
+      "result": "NOT ASSESSED",
+      "usage": null,
+      "limit": null,
+      "headroom": null,
+      "note": "no correlation data \u2014 a limit PASS is not 'safe for the book'"
+     }
+    ],
+    "11_pm_decision": "",
+    "policy_version": "fund-2",
+    "snapshot_id": "SNAP-fe7d7703df56"
+   }
+  }
+ },
+ "analyst_log": [
+  "20261210-LLY: challenge by model unavailable (HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m6eg90t4egabq86eb5dceyzj` service tier `on_dem), used template"
+ ],
+ "analyst_used": "model",
+ "capacity_usd": 849600000.0,
+ "nav_after": 1000647.05
+}
