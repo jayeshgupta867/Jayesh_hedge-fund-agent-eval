@@ -44,7 +44,7 @@ def guard_state_root(state_root: Path) -> Path:
 
 def live_dates(dates, last_date: str | None, cap: int = MAX_CATCHUP_DAYS):
     """Closed sessions a live run should book: every one after the last booked day, so a
-    schedule that GitHub delays or drops (it did on 12 and 14 Dec 2026) is caught up by the
+    schedule that GitHub delays or drops (it did on 14 Dec 2026) is caught up by the
     next run instead of leaving a gap in the track record. A fresh fund starts on the latest
     session only. Re-running is still a no-op once everything is booked."""
     if last_date is None:

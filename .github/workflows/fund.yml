@@ -3,7 +3,7 @@ name: Fund run
 on:
   schedule:
     - cron: "30 22 * * 1-5"   # 22:30 UTC, after the US close, Monday to Friday
-    # GitHub delays scheduled runs by hours and sometimes drops them (12 and 14 Dec 2026).
+    # GitHub delays scheduled runs by hours and sometimes drops them (14 Dec 2026).
     # Back-up slots: a run finds any missed session and books it; if nothing is missing it
     # is a no-op, so the extra slots never double-book a day.
     - cron: "17 3 * * 2-6"    # 03:17 UTC, Tuesday to Saturday

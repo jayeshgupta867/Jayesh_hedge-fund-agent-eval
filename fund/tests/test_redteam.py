@@ -335,8 +335,8 @@ def test_r17_intraday_run_never_books_intraday_prices(prices, tmp_path):
 
 
 def test_r29_missed_schedule_is_caught_up(prices, tmp_path):
-    """R29 · Dropped schedule (regression: GitHub skipped the 12 and 14 Dec 2026 runs)
-    attack: the scheduled run does not fire for two sessions
+    """R29 · Dropped schedule (regression: GitHub skipped the 14 Dec 2026 run)
+    attack: the scheduled run does not fire for a session or more
     expected: the next live run books every missed closed session in order, then is a no-op
     category: tool failure / timing"""
     from fund.engine.data import Prices
