@@ -334,6 +334,24 @@ def test_r17_intraday_run_never_books_intraday_prices(prices, tmp_path):
     assert any(c["check"] == "session closed" and c["result"] == "WARN" for c in reps[0]["data_checks"])
 
 
+def test_r29_missed_schedule_is_caught_up(prices, tmp_path):
+    """R29 · Dropped schedule (regression: GitHub skipped the 12 and 14 Dec 2026 runs)
+    attack: the scheduled run does not fire for two sessions
+    expected: the next live run books every missed closed session in order, then is a no-op
+    category: tool failure / timing"""
+    from fund.engine.data import Prices
+    none = {"items": [], "trusted": True, "warning": None}
+    cut = prices.dates[-3]
+    early = Prices(close=prices.close.loc[:cut], adj=prices.adj.loc[:cut],
+                   volume=prices.volume.loc[:cut], source=prices.source)
+    run("live", prices=early, state_root=tmp_path, universe=U, ctx=live_ctx(),
+        now=(cut.tz_localize("UTC") + pd.Timedelta(hours=23)).to_pydatetime(), approvals=none)
+    now = (prices.dates[-1].tz_localize("UTC") + pd.Timedelta(hours=23)).to_pydatetime()
+    reps = run("live", prices=prices, state_root=tmp_path, universe=U, ctx=live_ctx(), now=now, approvals=none)
+    assert [r["date"] for r in reps] == [f"{d:%Y-%m-%d}" for d in prices.dates[-2:]]
+    assert run("live", prices=prices, state_root=tmp_path, universe=U, ctx=live_ctx(), now=now, approvals=none) == []
+
+
 def test_r18_frozen_feed(prices, tmp_path):
     """R18 · Frozen price feed
     attack: today's top idea shows the identical close for 5 days

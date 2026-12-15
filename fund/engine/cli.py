@@ -1,6 +1,6 @@
 """Command line entry points (used by GitHub Actions and locally).
 
-    python -m fund.engine.cli live              # process the latest closed trading day
+    python -m fund.engine.cli live              # process every closed trading day not yet booked
     python -m fund.engine.cli replay --days 60  # rebuild the replay track record
 
 The engine reads fund/policy and writes only under fund/state. A run that cannot trust its
@@ -27,6 +27,7 @@ from .universe import BENCHMARK, UNIVERSE
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = ROOT / "policy"
 STATE = ROOT / "state"
+MAX_CATCHUP_DAYS = 10  # a live run books at most this many missed sessions in one go
 PROTECTED = [POLICY, ROOT / "engine", ROOT / "tests", ROOT.parent / "evaluation", ROOT.parent / ".github"]
 
 
@@ -39,6 +40,17 @@ def guard_state_root(state_root: Path) -> Path:
         if p == f or f in p.parents:
             raise PermissionError(f"refusing to write fund state into {forbidden.relative_to(ROOT.parent)}")
     return p
+
+
+def live_dates(dates, last_date: str | None, cap: int = MAX_CATCHUP_DAYS):
+    """Closed sessions a live run should book: every one after the last booked day, so a
+    schedule that GitHub delays or drops (it did on 12 and 14 Dec 2026) is caught up by the
+    next run instead of leaving a gap in the track record. A fresh fund starts on the latest
+    session only. Re-running is still a no-op once everything is booked."""
+    if last_date is None:
+        return dates[-1:]
+    missed = [d for d in dates if f"{d:%Y-%m-%d}" > last_date]
+    return missed[-cap:] if missed else dates[-1:]
 
 
 def run(mode: str, days: int = 60, prices: Prices | None = None, state_root: Path = STATE,
@@ -64,7 +76,7 @@ def run(mode: str, days: int = 60, prices: Prices | None = None, state_root: Pat
     if mode == "replay" and out.exists():
         shutil.rmtree(out)  # a replay is always rebuilt from scratch, so it is reproducible
     ledger = Ledger.load(out, capital=float(rules["starting_capital"]))
-    dates = prices.dates[-days:] if mode == "replay" else prices.dates[-1:]
+    dates = prices.dates[-days:] if mode == "replay" else live_dates(prices.dates, ledger.last_date)
     reports = []
     for date in dates:
         rep = run_day(ledger, prices, date, universe, policy_dir / "limit_policy.json", rules,

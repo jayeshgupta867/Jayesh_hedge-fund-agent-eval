@@ -3,10 +3,15 @@ name: Fund run
 on:
   schedule:
     - cron: "30 22 * * 1-5"   # 22:30 UTC, after the US close, Monday to Friday
+    # GitHub delays scheduled runs by hours and sometimes drops them (12 and 14 Dec 2026).
+    # Back-up slots: a run finds any missed session and books it; if nothing is missing it
+    # is a no-op, so the extra slots never double-book a day.
+    - cron: "17 3 * * 2-6"    # 03:17 UTC, Tuesday to Saturday
+    - cron: "47 9 * * 2-6"    # 09:47 UTC, Tuesday to Saturday
   workflow_dispatch:
     inputs:
       mode:
-        description: "live = process the latest closed trading day · replay = rebuild the backtest"
+        description: "live = book every closed trading day not yet processed · replay = rebuild the backtest"
         type: choice
         options: [live, replay]
         default: live
