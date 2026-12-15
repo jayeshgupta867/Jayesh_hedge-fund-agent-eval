@@ -11,7 +11,9 @@ from fund.engine.day import run_day
 from fund.engine.ledger import Ledger
 from fund.engine.policy import load_rules
 
-RULES = load_rules(POLICY / "standing_rules.json")
+# The manual sign-off tests pin PM delegation off, so they keep testing that path whatever the
+# live policy says; the delegated path has its own tests (test_v4.py, "PM delegation").
+RULES = load_rules(POLICY / "standing_rules.json") | {"pm_delegation": {"auto_approve_flagged": False}}
 LIMIT_FILE = POLICY / "limit_policy.json"
 LIMITS = json.loads(LIMIT_FILE.read_text())["limits"]
 CLUSTER = ["S00", "S06", "S12", "S18", "S24"]

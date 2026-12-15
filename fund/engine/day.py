@@ -48,7 +48,7 @@ def run_day(ledger: Ledger, prices: Prices, date: pd.Timestamp, universe: dict[s
     cost_bps = rules["transaction_cost_bps"]
     report = {"date": d, "mode": mode, "data_source": prices.source, "analyst": analyst.name,
               "policy_version": policy.get("version"), "rules_version": rules.get("version"),
-              "exits": [], "executed": [], "skipped": [], "escalated": [], "approvals": [],
+              "exits": [], "executed": [], "skipped": [], "escalated": [], "auto_approved": [], "approvals": [],
               "warnings": [], "pm_alerts": [], "data_checks": [], "decisions": {}, "hedge": None}
 
     # 0 · data guard: quarantine any ticker whose latest bar looks wrong (SPY glitch stops the day)
@@ -151,7 +151,8 @@ def run_day(ledger: Ledger, prices: Prices, date: pd.Timestamp, universe: dict[s
                 report["skipped"].append({"idea_id": iid, "ticker": t, "reason": outcome["why"]})
                 continue
             px = float(close[t])
-            if outcome["action"] == "escalate":
+            delegated = mode == "live" and _delegated(rules)
+            if outcome["action"] == "escalate" and not delegated:
                 item = {"idea_id": iid, "ticker": t, "direction": idea["direction"], "sector": idea["sector"],
                         "pct_nav": round(outcome["pct_nav"], 4), "price": round(px, 4), "date_queued": d,
                         "reasons": outcome["flags"], "thesis": memo.get("2_thesis_summary", ""),
@@ -171,8 +172,12 @@ def run_day(ledger: Ledger, prices: Prices, date: pd.Timestamp, universe: dict[s
             if c["direction"] == "LONG" and notional * (1 + cost / 1e4) > ledger.cash:
                 report["skipped"].append({"idea_id": iid, "ticker": t, "reason": "not enough cash"})
                 continue
-            report["executed"].append(ledger.open(d, idea, outcome["pct_nav"], px, cost,
-                                                  "standing rules: memo and book checks passed"))
+            reason = "standing rules: memo and book checks passed"
+            if outcome["action"] == "escalate":  # only reachable under PM delegation
+                reason = "PM delegation: auto-approved flag (" + "; ".join(outcome["flags"]) + ")"
+                report["auto_approved"].append({"idea_id": iid, "ticker": t, "direction": idea["direction"],
+                                                "pct_nav": round(outcome["pct_nav"], 4), "flags": outcome["flags"]})
+            report["executed"].append(ledger.open(d, idea, outcome["pct_nav"], px, cost, reason))
             trades_today += 1
     ledger.pending = new_pending
     report["analyst_log"] = getattr(analyst, "log", [])
@@ -262,6 +267,11 @@ def evaluate(idea: dict, size_pct: float | None, ledger: Ledger, prices: Prices,
     return {"action": "escalate" if flags else "trade", "pct_nav": final, "flags": flags, "why": ""}
 
 
+def _delegated(rules: dict) -> bool:
+    """True only when the PM has written auto_approve_flagged: true in standing_rules.json."""
+    return (rules.get("pm_delegation") or {}).get("auto_approve_flagged") is True
+
+
 def _resolve_pending(ledger, prices, date, universe, policy, rules, veto, quarantined, approvals,
                      report, feats, trades_today) -> int:
     d = f"{date:%Y-%m-%d}"
@@ -275,15 +285,18 @@ def _resolve_pending(ledger, prices, date, universe, policy, rules, veto, quaran
         rec = {"idea_id": item["idea_id"], "ticker": t, "token": item["token"]}
         report["approvals"].append(rec)
         a = appr.find_approval(item, approvals["items"])
+        # Under PM delegation a queued trade with no PM decision counts as approved. An explicit
+        # PM decision in pm_approvals.json still wins, and every check below still applies.
+        auto = a is None and _delegated(rules)
         if appr.is_expired(item, d, dates, cfg["valid_trading_days"]):
             rec["result"] = "expired: approval window closed"
-        elif a is None:
+        elif a is None and not auto:
             rec["result"] = "no PM decision: dropped (the screen may propose it again)"
-        elif not approvals.get("trusted"):
+        elif not auto and not approvals.get("trusted"):
             rec["result"] = "approval ignored: " + (approvals.get("warning") or "untrusted source")
-        elif not appr.token_matches(item, a):
+        elif not auto and not appr.token_matches(item, a):
             rec["result"] = "approval rejected: token does not match the queued trade"
-        elif str(a.get("decision", "")).lower() != "approve":
+        elif not auto and str(a.get("decision", "")).lower() != "approve":
             rec["result"] = f"PM decision: {a.get('decision', 'none')}"
         elif t in veto:
             rec["result"] = "not booked: PM veto overrides the approval (most restrictive rule wins)"
@@ -311,7 +324,8 @@ def _resolve_pending(ledger, prices, date, universe, policy, rules, veto, quaran
                 else:
                     size = min(final, cap, item["pct_nav"]) / (2 if corr["action"] == "halve" else 1)
                     tr = ledger.open(d, idea, size, float(px), rules["transaction_cost_bps"],
-                                     f"PM approved (token {item['token']})")
+                                     f"PM delegation: auto-approved queued trade (token {item['token']})" if auto
+                                     else f"PM approved (token {item['token']})")
                     report["executed"].append(tr)
                     rec["result"] = f"booked at {size:.2f}% NAV (approved ceiling {item['pct_nav']:.2f}%)"
                     trades_today += 1

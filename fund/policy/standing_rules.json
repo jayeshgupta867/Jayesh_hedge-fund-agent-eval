@@ -26,5 +26,10 @@
   "approvals": {
     "valid_trading_days": 1,
     "max_price_drift_pct": 3
+  },
+  "pm_delegation": {
+    "auto_approve_flagged": true,
+    "since": "2026-12-15",
+    "note": "PM delegation: trades the analyst or a book check would send to the PM are booked automatically instead, including any already queued. Hard checks still apply (limits, liquidity, correlation reject, crowded shorts, PM veto, data quarantine, daily trade cap, price drift). An explicit reject in pm_approvals.json still wins. Set auto_approve_flagged to false to go back to manual sign-off."
   }
 }

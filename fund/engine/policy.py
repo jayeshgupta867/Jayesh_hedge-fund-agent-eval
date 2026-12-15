@@ -30,6 +30,7 @@ DEFAULT_RULES = {
     "hedge": {"enabled": False, "instrument": "SPY", "target_net_beta_pct": 0.0,
               "rebalance_band_pct": 5.0, "beta_window_days": 60},
     "approvals": {"valid_trading_days": 1, "max_price_drift_pct": 3.0},
+    "pm_delegation": {"auto_approve_flagged": False},
 }
 
 
@@ -85,6 +86,8 @@ def load_rules(path: str | Path) -> dict:
             rules[k] = {**v, **(rules.get(k) or {})}
         else:
             rules.setdefault(k, v)
+    if not isinstance(rules["pm_delegation"].get("auto_approve_flagged"), bool):
+        raise PolicyError("pm_delegation.auto_approve_flagged must be true or false")
     if rules["stop_loss_short_pct"] is None:
         rules["stop_loss_short_pct"] = rules["stop_loss_pct"]
     return rules

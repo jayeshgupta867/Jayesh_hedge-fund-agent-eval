@@ -248,6 +248,9 @@ with t_comm:
     if r.get("approvals"):
         st.markdown("**PM sign-offs resolved this day**")
         st.dataframe(pd.DataFrame(r["approvals"]), hide_index=True)
+    if r.get("auto_approved"):
+        st.markdown("**Flagged but auto-approved** (PM delegation on)")
+        st.dataframe(pd.DataFrame([{**e, "flags": " · ".join(e["flags"])} for e in r["auto_approved"]]), hide_index=True)
     if r.get("escalated"):
         st.markdown("**Sent to the PM** (not booked)")
         st.dataframe(pd.DataFrame([{**e, "reasons": " · ".join(e["reasons"])} for e in r["escalated"]]), hide_index=True)
@@ -325,7 +328,7 @@ with t_rules:
 3. **Harness (code, 18 tests):** ranks the top 5, checks every memo, sizes by volatility, checks limits.
 4. **S1 analyst (AI model in live mode):** writes each memo and cites the screen's numbers, then **challenges its input** (for example, a trend that comes from one day). It can escalate, never approve.
 5. **Book checks (code):** at most {limits['liquidity']['max_trade_pct_adv']}% of ADV; correlation with the book above {limits['correlation']['halve_above']} halves the size, above {limits['correlation']['reject_above']} rejects it; shorts with more than {rules['short_book']['max_short_interest_pct_float']}% of float sold short are not added.
-6. **Sign-off:** standing rules sign trades inside the mandate (conviction ≥ {rules['min_conviction']}, at most {rules['max_new_trades_per_day']} new trades a day). Anything flagged waits for the PM.
+6. **Sign-off:** standing rules sign trades inside the mandate (conviction ≥ {rules['min_conviction']}, at most {rules['max_new_trades_per_day']} new trades a day). Anything flagged waits for the PM{" — **except now: PM delegation is on, so flagged trades are booked automatically** after every limit, liquidity, correlation, veto and data check" if rules['pm_delegation']['auto_approve_flagged'] else ""}.
 7. **Three books:** long stop {rules['stop_loss_pct']}%, short stop {rules['stop_loss_short_pct']}% (losses on a short are unbounded), max holding {rules['max_holding_days']} trading days or the signal fades. The SPY hedge keeps beta-adjusted net near {rules['hedge']['target_net_beta_pct']}% ({'on' if rules['hedge']['enabled'] else 'off'}).
 8. **PM veto:** edit `fund/policy/pm_overrides.json` on GitHub. Vetoed now: {', '.join(veto['veto_tickers']) or 'none'}.
 

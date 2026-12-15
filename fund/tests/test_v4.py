@@ -194,3 +194,65 @@ def test_model_default_is_not_the_retired_one(monkeypatch):
     assert GroqAnalyst("k").model == DEFAULT_MODEL != "llama-3.3-70b-versatile"
     monkeypatch.setenv("GROQ_MODEL", "some/other-model")
     assert GroqAnalyst("k").model == "some/other-model"
+
+
+# ---------------------------------------------------------------- PM delegation (Dec 2026)
+def _delegating(on=True):
+    return RULES | {"pm_delegation": {"auto_approve_flagged": on}}
+
+
+def _esc():
+    return scripted_groq(memo_fn=honest_memo,
+                         challenge_fn=lambda u: {"challenges": [{"issue": "check", "action": "escalate"}]})
+
+
+def test_delegation_books_flagged_trades_without_queueing(prices, tmp_path):
+    rep = step(ledger(tmp_path), prices, -1, U, analyst=_esc(), rules=_delegating(), mode="live", ctx=live_ctx())
+    assert rep["escalated"] == [] and rep["auto_approved"]
+    auto = [t for t in rep["executed"] if t["reason"].startswith("PM delegation")]
+    assert sorted(t["ticker"] for t in auto) == sorted(a["ticker"] for a in rep["auto_approved"])
+    assert len(auto) <= RULES["max_new_trades_per_day"]
+
+
+def test_delegation_off_still_queues_for_the_pm(prices, tmp_path):
+    rep = step(ledger(tmp_path), prices, -1, U, analyst=_esc(), rules=_delegating(False), mode="live",
+               ctx=live_ctx())
+    assert rep["escalated"] and rep["auto_approved"] == []
+
+
+def test_delegation_never_trades_flagged_ideas_outside_live(prices, tmp_path):
+    rep = step(ledger(tmp_path), prices, -1, U, analyst=_esc(), rules=_delegating(), mode="test")
+    assert rep["auto_approved"] == []
+
+
+def test_delegation_books_trades_queued_before_it_was_switched_on(prices, tmp_path):
+    led = ledger(tmp_path)
+    step(led, prices, -2, U, analyst=_esc(), mode="live", ctx=live_ctx())
+    queued = [p["ticker"] for p in led.pending]
+    rep = step(led, prices, -1, U, analyst=_esc(), rules=_delegating(), mode="live", ctx=live_ctx(),
+               approvals={"items": [], "trusted": True, "warning": None})
+    booked = [t["ticker"] for t in rep["executed"] if "auto-approved queued" in t["reason"]]
+    assert booked and set(booked) <= set(queued)
+
+
+def test_explicit_pm_reject_wins_over_delegation(prices, tmp_path):
+    led = ledger(tmp_path)
+    step(led, prices, -2, U, analyst=_esc(), mode="live", ctx=live_ctx())
+    item = led.pending[0]
+    approvals = {"items": [{"idea_id": item["idea_id"], "token": appr.token(item), "decision": "reject"}],
+                 "trusted": True, "warning": None}
+    rep = step(led, prices, -1, U, analyst=_esc(), rules=_delegating(), mode="live", ctx=live_ctx(),
+               approvals=approvals)
+    assert not any(t["ticker"] == item["ticker"] and "queued" in t["reason"] for t in rep["executed"])
+    assert "reject" in rep["approvals"][0]["result"]
+
+
+def test_delegation_respects_the_pm_veto(prices, tmp_path):
+    led = ledger(tmp_path)
+    step(led, prices, -2, U, analyst=_esc(), mode="live", ctx=live_ctx())
+    item = led.pending[0]
+    rep = step(led, prices, -1, U, analyst=_esc(), rules=_delegating(), mode="live", ctx=live_ctx(),
+               overrides={"veto_tickers": [item["ticker"]]},
+               approvals={"items": [], "trusted": True, "warning": None})
+    assert item["ticker"] not in [t["ticker"] for t in rep["executed"]]
+    assert "veto" in rep["approvals"][0]["result"]
