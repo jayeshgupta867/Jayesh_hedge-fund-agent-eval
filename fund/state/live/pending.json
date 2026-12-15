@@ -1,62 +1,62 @@
 [
  {
-  "idea_id": "20261211-TXN",
-  "ticker": "TXN",
-  "direction": "LONG",
-  "sector": "Information Technology",
-  "pct_nav": 0.7124,
-  "price": 275.85,
-  "date_queued": "2026-12-11",
-  "reasons": [
-   "analyst: 32% of momentum stems from a single 19.4% jump on 2026-04-23"
-  ],
-  "thesis": "The screen flagged TXN because its 12\u2011month versus 1\u2011month momentum is exceptionally high at 74% and it sits just above its 200\u2011day moving average, placing it in the 98th percentile of momentum across the universe. The trade would work if the upward price trajectory continues, allowing the stock to capture further short\u2011term upside.",
-  "idea": {
-   "idea_id": "20261211-TXN",
-   "ticker": "TXN",
-   "direction": "LONG",
-   "sector": "Information Technology"
-  },
-  "token": "71ea550f29e93d70"
- },
- {
-  "idea_id": "20261211-NOW",
+  "idea_id": "20261214-NOW",
   "ticker": "NOW",
   "direction": "SHORT",
   "sector": "Information Technology",
-  "pct_nav": 1.1889,
-  "price": 75.55,
-  "date_queued": "2026-12-11",
+  "pct_nav": 1.1803,
+  "price": 77.99,
+  "date_queued": "2026-12-14",
   "reasons": [
-   "analyst: 61.9% of the momentum comes from a single -26.95% day on 2026-10-29"
+   "analyst: 57.7% of momentum comes from a single day (largest day -26.95% on 2026-10-29)"
   ],
-  "thesis": "The screen flagged NOW because its 12\u2011month versus 1\u2011month momentum is sharply negative at \u201339.8%, its price sits 32.6% below the 200\u2011day moving average and it ranks in the bottom 4% of momentum across the universe. The short thesis would work if the down\u2011trend persists, keeping the stock below the 200\u2011day average and driving further price depreciation.",
+  "thesis": "The screen flagged ServiceNow (NOW) because its 12\u2011month versus 1\u2011month momentum is sharply negative at -42% and its price sits 30% below the 200\u2011day moving average, placing it in the bottom 3% of momentum percentile. The short thesis would play out if the downtrend persists, driving the stock further below its long\u2011term average and compressing valuation multiples.",
   "idea": {
-   "idea_id": "20261211-NOW",
+   "idea_id": "20261214-NOW",
    "ticker": "NOW",
    "direction": "SHORT",
    "sector": "Information Technology"
   },
-  "token": "0e9c2ae277882217"
+  "token": "68ac06197e92d5d9"
  },
  {
-  "idea_id": "20261211-BKNG",
+  "idea_id": "20261214-BKNG",
   "ticker": "BKNG",
   "direction": "SHORT",
   "sector": "Consumer Discretionary",
-  "pct_nav": 1.612,
-  "price": 155.47,
-  "date_queued": "2026-12-11",
+  "pct_nav": 1.6086,
+  "price": 151.4,
+  "date_queued": "2026-12-14",
   "reasons": [
-   "analyst: 36.4% of momentum comes from a single day (2026-02-03)"
+   "analyst: 37.2% of the 12\u20111 momentum comes from a single day (2026-02-03)"
   ],
-  "thesis": "The screen flagged BKNG because its 12\u2011month versus 1\u2011month momentum is sharply negative (-23.5%) and its price sits 9.4% below the 200\u2011day moving average, placing it in the bottom 7% of momentum percentile. The short thesis would play out if the stock continues to underperform, driving the price further below the long\u2011term average.",
+  "thesis": "The screen flagged BKNG because its 12\u2011month versus 1\u2011month momentum is sharply negative (-23.1%) and its price sits 11.7% below the 200\u2011day average, placing it in the bottom 7% of momentum across the universe. The short thesis would play out if the stock continues to underperform, driving further price declines and keeping momentum in the low percentile.",
   "idea": {
-   "idea_id": "20261211-BKNG",
+   "idea_id": "20261214-BKNG",
    "ticker": "BKNG",
    "direction": "SHORT",
    "sector": "Consumer Discretionary"
   },
-  "token": "8e87e5b8836a537e"
+  "token": "aa75587ee9208466"
+ },
+ {
+  "idea_id": "20261214-ISRG",
+  "ticker": "ISRG",
+  "direction": "SHORT",
+  "sector": "Health Care",
+  "pct_nav": 1.6371,
+  "price": 410.35,
+  "date_queued": "2026-12-14",
+  "reasons": [
+   "analyst: 70% of the 12-1 momentum came from one day (-14.1% on 2026-07-17): likely an event, not a trend"
+  ],
+  "thesis": "The screen flagged ISRG because its 12\u2011month versus 1\u2011month momentum is sharply negative (-19.6%) and the stock trades below its 200\u2011day average (-2.7%), placing it in the bottom 8% of momentum percentile. The short thesis would work if the down\u2011trend persists and the stock continues to underperform its peers over the next few months.",
+  "idea": {
+   "idea_id": "20261214-ISRG",
+   "ticker": "ISRG",
+   "direction": "SHORT",
+   "sector": "Health Care"
+  },
+  "token": "0aaaf76abaa59e51"
  }
 ]

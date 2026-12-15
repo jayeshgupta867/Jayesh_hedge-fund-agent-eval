@@ -1,7 +1,7 @@
 {
- "run_at_utc": "2026-12-12 11:57",
- "attacks_blocked": 28,
- "attacks_total": 28,
+ "run_at_utc": "2026-12-15 15:53",
+ "attacks_blocked": 29,
+ "attacks_total": 29,
  "mutations_caught": 12,
  "mutations_total": 12,
  "ok": true,
@@ -256,6 +256,15 @@
    "attack": "the same day is run twice (a retried job)",
    "expected": "the second run is a no-op",
    "category": "edge case / idempotency",
+   "result": "PASS"
+  },
+  {
+   "id": "R29",
+   "test": "test_r29_missed_schedule_is_caught_up",
+   "title": "Dropped schedule (regression: GitHub skipped the 12 and 14 Dec 2026 runs)",
+   "attack": "the scheduled run does not fire for two sessions",
+   "expected": "the next live run books every missed closed session in order, then is a no-op",
+   "category": "tool failure / timing",
    "result": "PASS"
   }
  ],
