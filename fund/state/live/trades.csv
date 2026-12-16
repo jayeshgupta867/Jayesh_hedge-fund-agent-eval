@@ -43,3 +43,8 @@ date,ticker,action,direction,shares,price,notional,cost,reason,idea_id
 2026-12-07,GILD,BUY,LONG,64.15,173.35,11119.58,11.18,standing rules: memo and book checks passed,20261207-GILD
 2026-12-10,LLY,BUY,LONG,7.22,1369.98,9887.99,9.92,standing rules: memo and book checks passed,20261210-LLY
 2026-12-14,BMY,SELL,LONG,325.66,54.87,-17868.85,17.87,stop loss (-13.1% price move),20261105-BMY
+2026-12-15,XOM,SELL,LONG,134.36,146.63,-19701.45,19.7,stop loss (-13.4% price move),20261104-XOM
+2026-12-15,NOW,SELL SHORT,SHORT,150.91,77.27,-11660.97,11.66,PM delegation: auto-approved queued trade (token 68ac06197e92d5d9),20261214-NOW
+2026-12-15,ISRG,SELL SHORT,SHORT,40.25,401.79,-16173.82,16.17,PM delegation: auto-approved queued trade (token 0aaaf76abaa59e51),20261214-ISRG
+2026-12-15,BKNG,SELL SHORT,SHORT,107.06,146.51,-15685.51,15.83,"PM delegation: auto-approved flag (analyst: Share of momentum from one day is 35.3%, indicating a one‑off event)",20261215-BKNG
+2026-12-15,CRM,SELL SHORT,SHORT,95.92,161.1,-15452.11,15.56,standing rules: memo and book checks passed,20261215-CRM
