@@ -48,3 +48,6 @@ date,ticker,action,direction,shares,price,notional,cost,reason,idea_id
 2026-12-15,ISRG,SELL SHORT,SHORT,40.25,401.79,-16173.82,16.17,PM delegation: auto-approved queued trade (token 0aaaf76abaa59e51),20261214-ISRG
 2026-12-15,BKNG,SELL SHORT,SHORT,107.06,146.51,-15685.51,15.83,"PM delegation: auto-approved flag (analyst: Share of momentum from one day is 35.3%, indicating a one‑off event)",20261215-BKNG
 2026-12-15,CRM,SELL SHORT,SHORT,95.92,161.1,-15452.11,15.56,standing rules: memo and book checks passed,20261215-CRM
+2026-12-16,MU,BUY,LONG,5.18,801.79,4156.75,4.17,"PM delegation: auto-approved flag (analyst: largest_day_move -0.1746 on 2026-11-05 is a -17% drop, indicating a possible one‑off event affecting the momentum signal)",20261216-MU
+2026-12-16,TXN,BUY,LONG,24.91,273.26,6806.96,6.85,standing rules: memo and book checks passed,20261216-TXN
+2026-12-16,KO,BUY,LONG,354.36,93.14,33005.52,33.16,standing rules: memo and book checks passed,20261216-KO
