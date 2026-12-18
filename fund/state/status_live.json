@@ -1,6 +1,6 @@
 {
   "mode": "live",
-  "run_at_utc": "2026-12-18 09:38",
-  "ok": true,
-  "message": "1 day(s) processed"
+  "run_at_utc": "2026-12-18 15:58",
+  "ok": false,
+  "message": "no trading: price data problem (benchmark SPY missing on the latest date)"
 }
