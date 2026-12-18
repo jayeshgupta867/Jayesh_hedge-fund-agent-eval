@@ -51,3 +51,4 @@ date,ticker,action,direction,shares,price,notional,cost,reason,idea_id
 2026-12-16,MU,BUY,LONG,5.18,801.79,4156.75,4.17,"PM delegation: auto-approved flag (analyst: largest_day_move -0.1746 on 2026-11-05 is a -17% drop, indicating a possible one‑off event affecting the momentum signal)",20261216-MU
 2026-12-16,TXN,BUY,LONG,24.91,273.26,6806.96,6.85,standing rules: memo and book checks passed,20261216-TXN
 2026-12-16,KO,BUY,LONG,354.36,93.14,33005.52,33.16,standing rules: memo and book checks passed,20261216-KO
+2026-12-17,TSLA,SELL SHORT,SHORT,28.29,376.03,-10636.35,10.67,PM delegation: auto-approved flag (analyst: 61.9% of the 12‑1 momentum comes from a single -14.5% drop on 2026‑07‑23),20261217-TSLA
