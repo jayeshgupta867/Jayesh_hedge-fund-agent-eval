@@ -1,0 +1,759 @@
+{
+ "date": "2026-12-18",
+ "mode": "live",
+ "data_source": "yahoo",
+ "analyst": "groq",
+ "policy_version": "fund-2",
+ "rules_version": "rules-2",
+ "exits": [],
+ "executed": [],
+ "skipped": [
+  {
+   "idea_id": "20261218-EQIX",
+   "ticker": "EQIX",
+   "reason": "conviction below 3"
+  },
+  {
+   "idea_id": "20261218-ABBV",
+   "ticker": "ABBV",
+   "reason": "conviction below 3"
+  },
+  {
+   "idea_id": "20261218-BA",
+   "ticker": "BA",
+   "reason": "conviction below 3"
+  },
+  {
+   "idea_id": "20261218-AXP",
+   "ticker": "AXP",
+   "reason": "conviction below 3"
+  },
+  {
+   "idea_id": "20261218-NVDA",
+   "ticker": "NVDA",
+   "reason": "conviction below 3"
+  }
+ ],
+ "escalated": [],
+ "auto_approved": [],
+ "approvals": [],
+ "warnings": [],
+ "pm_alerts": [],
+ "data_checks": [
+  {
+   "check": "session closed",
+   "result": "PASS",
+   "note": "latest bar 2026-12-18 is a closed session"
+  },
+  {
+   "check": "data freshness",
+   "result": "PASS",
+   "note": "latest bar 1 business day(s) old"
+  },
+  {
+   "check": "glitch scan",
+   "result": "PASS",
+   "note": "105 tickers: no frozen prices, no unconfirmed jumps"
+  }
+ ],
+ "decisions": {
+  "20261218-EQIX": {
+   "checks": []
+  },
+  "20261218-ABBV": {
+   "checks": []
+  },
+  "20261218-BA": {
+   "checks": []
+  },
+  "20261218-AXP": {
+   "checks": []
+  },
+  "20261218-NVDA": {
+   "checks": []
+  }
+ },
+ "hedge": {
+  "book_beta_pct": -1.74,
+  "target_pct": 1.74,
+  "before_pct": 1.1,
+  "traded": false,
+  "beta_assumed_1": [],
+  "note": "within the \u00b15% band: no trade",
+  "after_pct": 1.1,
+  "beta_net_after_pct": -0.64
+ },
+ "nav_before_trades": 992724.78,
+ "screen": {
+  "ideas": 6,
+  "vetoed": [],
+  "quarantined": []
+ },
+ "harness": {
+  "status": "AWAITING_GATE2",
+  "stop_reason": "",
+  "snapshot_id": "SNAP-453a5bedb894",
+  "shortlist": [
+   {
+    "rank": 1,
+    "idea_id": "20261218-EQIX",
+    "ticker": "EQIX",
+    "direction": "LONG",
+    "sector": "Real Estate",
+    "score": 1.242,
+    "conviction": 3,
+    "momentum_12_1": 0.4141,
+    "reason": "Positive momentum and slight price above 200\u2011day MA suggest upward bias."
+   },
+   {
+    "rank": 2,
+    "idea_id": "20261218-ABBV",
+    "ticker": "ABBV",
+    "direction": "LONG",
+    "sector": "Health Care",
+    "score": 0.9396,
+    "conviction": 3,
+    "momentum_12_1": 0.3132,
+    "reason": "Strong positive momentum with price notably above 200\u2011day MA indicates bullish outlook."
+   },
+   {
+    "rank": 3,
+    "idea_id": "20261218-BA",
+    "ticker": "BA",
+    "direction": "SHORT",
+    "sector": "Industrials",
+    "score": 0.6312,
+    "conviction": 3,
+    "momentum_12_1": -0.2104,
+    "reason": "Negative momentum and price below 200\u2011day MA signal bearish pressure."
+   },
+   {
+    "rank": 4,
+    "idea_id": "20261218-AXP",
+    "ticker": "AXP",
+    "direction": "SHORT",
+    "sector": "Financials",
+    "score": 0.4524,
+    "conviction": 3,
+    "momentum_12_1": -0.1508,
+    "reason": "Falling momentum and price under 200\u2011day MA point to downside risk."
+   },
+   {
+    "rank": 5,
+    "idea_id": "20261218-NVDA",
+    "ticker": "NVDA",
+    "direction": "SHORT",
+    "sector": "Information Technology",
+    "score": 0.3444,
+    "conviction": 3,
+    "momentum_12_1": -0.1148,
+    "reason": "Weak momentum and price well below 200\u2011day MA imply continued decline."
+   }
+  ],
+  "exceptions": [],
+  "ideas": {
+   "20261218-EQIX": "MEMO_READY",
+   "20261218-ABBV": "MEMO_READY",
+   "20261218-BA": "MEMO_READY",
+   "20261218-AXP": "MEMO_READY",
+   "20261218-NVDA": "MEMO_READY"
+  },
+  "repairs": {},
+  "receipts": [
+   {
+    "tray": "candidates.json",
+    "from": "U2",
+    "to": "S1",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "reasons.json",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "selected.json",
+    "from": "PM",
+    "to": "S1",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "memo_draft_20261218-EQIX",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "memo_draft_20261218-ABBV",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "memo_draft_20261218-BA",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "memo_draft_20261218-AXP",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "memo_draft_20261218-NVDA",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   }
+  ],
+  "boundaries": {
+   "S1 DB calls": 0,
+   "S1 files written only allowed types": true,
+   "DB writes": 0,
+   "receipts all PASS": true,
+   "policy version": "fund-2"
+  },
+  "memos": {
+   "20261218-EQIX": {
+    "top_flags": [
+     "Aggregate/correlation risk: NOT ASSESSED \u2013 no correlation data"
+    ],
+    "1_ticker_direction_date": "EQIX LONG \u00b7 2026-12-18 \u00b7 idea age from 2026-12-18",
+    "2_thesis_summary": "The screen flagged EQIX because its 12\u2011month versus 1\u2011month momentum is exceptionally high at 41.4% and it sits slightly above its 200\u2011day average, placing it in the 88th percentile of momentum across the universe. The trade would work if that price strength persists, keeping the stock above the 200\u2011day trend line and sustaining strong relative momentum.",
+    "3_catalyst": "Continued price appreciation that keeps the stock above its 200\u2011day moving average while momentum remains in the top decile of the market over the next three months.",
+    "4_data_points": [
+     {
+      "claim": "momentum_12_1 = 0.4141",
+      "table": "idea_pipeline",
+      "column": "momentum_12_1",
+      "idea_id": "20261218-EQIX",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": 0.4141,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "pct_above_ma200 = 0.0276",
+      "table": "idea_pipeline",
+      "column": "pct_above_ma200",
+      "idea_id": "20261218-EQIX",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": 0.0276,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "mom_percentile = 0.8846",
+      "table": "idea_pipeline",
+      "column": "mom_percentile",
+      "idea_id": "20261218-EQIX",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": 0.8846,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "expected_return = 0.1035",
+      "table": "idea_pipeline",
+      "column": "expected_return",
+      "idea_id": "20261218-EQIX",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": 0.1035,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     }
+    ],
+    "5_key_risk": "A sharp rise in interest rates or a sector\u2011wide REIT sell\u2011off could depress valuations and reverse the price trend.",
+    "6_falsifier_exit": "The stock closing below its 200\u2011day moving average and its 12\u20111 momentum falling below 20% within the next quarter would invalidate the thesis. \u00b7 exit level -0.12",
+    "7_conviction_proposed": "2 \u2013 Momentum is strong but the REIT sector is sensitive to rate changes, warranting moderate confidence.",
+    "8_return_vol_liquidity": {
+     "expected_return": 0.1035,
+     "volatility": 0.323,
+     "adv_usd": 728081956.0,
+     "owners": {
+      "expected_return": "analyst (idea_pipeline)",
+      "volatility/adv": "market data owner"
+     }
+    },
+    "9_size": "1.24% NAV (risk-budget sized)",
+    "9_size_pct_nav": 1.2384,
+    "10_limit_report": [
+     {
+      "name": "position size",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 5.0,
+      "headroom": 5.0,
+      "note": ""
+     },
+     {
+      "name": "sector concentration (Real Estate)",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 25.0,
+      "headroom": 25.0,
+      "note": ""
+     },
+     {
+      "name": "gross exposure",
+      "result": "PASS",
+      "usage": 52.5475,
+      "limit": 150.0,
+      "headroom": 97.4525,
+      "note": ""
+     },
+     {
+      "name": "net exposure",
+      "result": "PASS",
+      "usage": 7.418499999999999,
+      "limit": 50.0,
+      "headroom": 42.5815,
+      "note": ""
+     },
+     {
+      "name": "aggregate/correlation risk",
+      "result": "NOT ASSESSED",
+      "usage": null,
+      "limit": null,
+      "headroom": null,
+      "note": "no correlation data \u2014 a limit PASS is not 'safe for the book'"
+     }
+    ],
+    "11_pm_decision": "",
+    "policy_version": "fund-2",
+    "snapshot_id": "SNAP-453a5bedb894"
+   },
+   "20261218-ABBV": {
+    "top_flags": [
+     "Aggregate/correlation risk: NOT ASSESSED \u2013 no correlation data"
+    ],
+    "1_ticker_direction_date": "ABBV LONG \u00b7 2026-12-18 \u00b7 idea age from 2026-12-18",
+    "2_thesis_summary": "The screen flagged ABBV because it is exhibiting strong 12\u2011month to 1\u2011month momentum (+31.3%) and is trading well above its 200\u2011day average (+15.8%), placing it in the top 20% of momentum performers. The thesis would work if that price strength persists, keeping the stock above the 200\u2011day moving average and driving further upside over the next three months.",
+    "3_catalyst": "Sustained price appreciation that keeps the stock above its 200\u2011day moving average and maintains its high momentum percentile relative to the broader market",
+    "4_data_points": [
+     {
+      "claim": "momentum_12_1 = 0.3132",
+      "table": "idea_pipeline",
+      "column": "momentum_12_1",
+      "idea_id": "20261218-ABBV",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": 0.3132,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "pct_above_ma200 = 0.1584",
+      "table": "idea_pipeline",
+      "column": "pct_above_ma200",
+      "idea_id": "20261218-ABBV",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": 0.1584,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "mom_percentile = 0.8077",
+      "table": "idea_pipeline",
+      "column": "mom_percentile",
+      "idea_id": "20261218-ABBV",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": 0.8077,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "expected_return = 0.0783",
+      "table": "idea_pipeline",
+      "column": "expected_return",
+      "idea_id": "20261218-ABBV",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": 0.0783,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     }
+    ],
+    "5_key_risk": "A reversal in sector sentiment or earnings disappointment that triggers a sharp sell\u2011off, pulling the price back below the 200\u2011day average",
+    "6_falsifier_exit": "The stock closes below its 200\u2011day moving average and its 12\u20111 momentum ratio falls below 0.20 within the three\u2011month horizon \u00b7 exit level -0.12",
+    "7_conviction_proposed": "2 \u2013 Momentum metrics are strong but could be vulnerable to sector\u2011wide headwinds",
+    "8_return_vol_liquidity": {
+     "expected_return": 0.0783,
+     "volatility": 0.2124,
+     "adv_usd": 1865498024.0,
+     "owners": {
+      "expected_return": "analyst (idea_pipeline)",
+      "volatility/adv": "market data owner"
+     }
+    },
+    "9_size": "1.88% NAV (risk-budget sized)",
+    "9_size_pct_nav": 1.8832,
+    "10_limit_report": [
+     {
+      "name": "position size",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 5.0,
+      "headroom": 5.0,
+      "note": ""
+     },
+     {
+      "name": "sector concentration (Health Care)",
+      "result": "PASS",
+      "usage": 9.771,
+      "limit": 25.0,
+      "headroom": 15.229,
+      "note": ""
+     },
+     {
+      "name": "gross exposure",
+      "result": "PASS",
+      "usage": 52.5475,
+      "limit": 150.0,
+      "headroom": 97.4525,
+      "note": ""
+     },
+     {
+      "name": "net exposure",
+      "result": "PASS",
+      "usage": 7.418499999999999,
+      "limit": 50.0,
+      "headroom": 42.5815,
+      "note": ""
+     },
+     {
+      "name": "aggregate/correlation risk",
+      "result": "NOT ASSESSED",
+      "usage": null,
+      "limit": null,
+      "headroom": null,
+      "note": "no correlation data \u2014 a limit PASS is not 'safe for the book'"
+     }
+    ],
+    "11_pm_decision": "",
+    "policy_version": "fund-2",
+    "snapshot_id": "SNAP-453a5bedb894"
+   },
+   "20261218-BA": {
+    "top_flags": [
+     "Aggregate/correlation risk: NOT ASSESSED \u2013 no correlation data"
+    ],
+    "1_ticker_direction_date": "BA SHORT \u00b7 2026-12-18 \u00b7 idea age from 2026-12-18",
+    "2_thesis_summary": "The screen flagged Boeing because its 12\u2011month versus 1\u2011month momentum is sharply negative (-21%) and its price sits well below the 200\u2011day average (-23.6%), placing it in the bottom 11% of momentum across the universe. The short thesis would play out if the stock continues to underperform, driving further price declines and keeping momentum in the low percentile.",
+    "3_catalyst": "A deterioration in Boeing's order backlog or a downgrade of its earnings guidance that reinforces the current weakness would confirm the downtrend within the three\u2011month horizon.",
+    "4_data_points": [
+     {
+      "claim": "momentum_12_1 = -0.2104",
+      "table": "idea_pipeline",
+      "column": "momentum_12_1",
+      "idea_id": "20261218-BA",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": -0.2104,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "pct_above_ma200 = -0.2362",
+      "table": "idea_pipeline",
+      "column": "pct_above_ma200",
+      "idea_id": "20261218-BA",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": -0.2362,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "mom_percentile = 0.1058",
+      "table": "idea_pipeline",
+      "column": "mom_percentile",
+      "idea_id": "20261218-BA",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": 0.1058,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "expected_return = 0.0526",
+      "table": "idea_pipeline",
+      "column": "expected_return",
+      "idea_id": "20261218-BA",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": 0.0526,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     }
+    ],
+    "5_key_risk": "A surprise positive earnings beat, new defense contracts, or a broader market rally that lifts industrials could trigger a sharp price rebound.",
+    "6_falsifier_exit": "The stock price breaking above its 200\u2011day moving average and momentum turning positive would invalidate the short thesis. \u00b7 exit level -0.1",
+    "7_conviction_proposed": "2 \u2013 The data shows strong downside bias but the short\u2011term risk of a bounce warrants a moderate conviction.",
+    "8_return_vol_liquidity": {
+     "expected_return": 0.0526,
+     "volatility": 0.375,
+     "adv_usd": 1313364437.0,
+     "owners": {
+      "expected_return": "analyst (idea_pipeline)",
+      "volatility/adv": "market data owner"
+     }
+    },
+    "9_size": "1.07% NAV (risk-budget sized)",
+    "9_size_pct_nav": 1.0667,
+    "10_limit_report": [
+     {
+      "name": "position size",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 5.0,
+      "headroom": 5.0,
+      "note": ""
+     },
+     {
+      "name": "sector concentration (Industrials)",
+      "result": "PASS",
+      "usage": 3.5238,
+      "limit": 25.0,
+      "headroom": 21.4762,
+      "note": ""
+     },
+     {
+      "name": "gross exposure",
+      "result": "PASS",
+      "usage": 52.5475,
+      "limit": 150.0,
+      "headroom": 97.4525,
+      "note": ""
+     },
+     {
+      "name": "net exposure",
+      "result": "PASS",
+      "usage": 7.418499999999999,
+      "limit": 50.0,
+      "headroom": 57.4185,
+      "note": ""
+     },
+     {
+      "name": "aggregate/correlation risk",
+      "result": "NOT ASSESSED",
+      "usage": null,
+      "limit": null,
+      "headroom": null,
+      "note": "no correlation data \u2014 a limit PASS is not 'safe for the book'"
+     }
+    ],
+    "11_pm_decision": "",
+    "policy_version": "fund-2",
+    "snapshot_id": "SNAP-453a5bedb894"
+   },
+   "20261218-AXP": {
+    "top_flags": [
+     "Aggregate/correlation risk: NOT ASSESSED \u2013 no correlation data"
+    ],
+    "1_ticker_direction_date": "AXP SHORT \u00b7 2026-12-18 \u00b7 idea age from 2026-12-18",
+    "2_thesis_summary": "The screen flagged AXP because its 12\u2011month versus 1\u2011month momentum is sharply negative (-15.1%), the price sits below its 200\u2011day average (-5.4%) and its momentum percentile is in the bottom 15% of the universe, indicating strong relative weakness. The short thesis would play out if the downtrend persists, pulling the stock further below the 200\u2011day line and keeping momentum in the lower decile.",
+    "3_catalyst": "Continued deterioration in credit quality or earnings pressure that keeps the stock trading below its 200\u2011day moving average and sustains negative price momentum over the next few months.",
+    "4_data_points": [
+     {
+      "claim": "momentum_12_1 = -0.1508",
+      "table": "idea_pipeline",
+      "column": "momentum_12_1",
+      "idea_id": "20261218-AXP",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": -0.1508,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "pct_above_ma200 = -0.0541",
+      "table": "idea_pipeline",
+      "column": "pct_above_ma200",
+      "idea_id": "20261218-AXP",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": -0.0541,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "mom_percentile = 0.1442",
+      "table": "idea_pipeline",
+      "column": "mom_percentile",
+      "idea_id": "20261218-AXP",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": 0.1442,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "expected_return = 0.0377",
+      "table": "idea_pipeline",
+      "column": "expected_return",
+      "idea_id": "20261218-AXP",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": 0.0377,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     }
+    ],
+    "5_key_risk": "A rapid price rebound driven by better\u2011than\u2011expected earnings or macro\u2011financial support could reverse the downtrend and generate losses on the short position.",
+    "6_falsifier_exit": "If AXP\u2019s price climbs back above its 200\u2011day moving average and its 12\u20111 momentum turns positive within the three\u2011month horizon, the short thesis is disproven. \u00b7 exit level 0.12",
+    "7_conviction_proposed": "2 \u2013 Momentum and price\u2011relative weakness are clear but could be offset by short\u2011term earnings surprises.",
+    "8_return_vol_liquidity": {
+     "expected_return": 0.0377,
+     "volatility": 0.235,
+     "adv_usd": 894161122.0,
+     "owners": {
+      "expected_return": "analyst (idea_pipeline)",
+      "volatility/adv": "market data owner"
+     }
+    },
+    "9_size": "1.70% NAV (risk-budget sized)",
+    "9_size_pct_nav": 1.7021,
+    "10_limit_report": [
+     {
+      "name": "position size",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 5.0,
+      "headroom": 5.0,
+      "note": ""
+     },
+     {
+      "name": "sector concentration (Financials)",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 25.0,
+      "headroom": 25.0,
+      "note": ""
+     },
+     {
+      "name": "gross exposure",
+      "result": "PASS",
+      "usage": 52.5475,
+      "limit": 150.0,
+      "headroom": 97.4525,
+      "note": ""
+     },
+     {
+      "name": "net exposure",
+      "result": "PASS",
+      "usage": 7.418499999999999,
+      "limit": 50.0,
+      "headroom": 57.4185,
+      "note": ""
+     },
+     {
+      "name": "aggregate/correlation risk",
+      "result": "NOT ASSESSED",
+      "usage": null,
+      "limit": null,
+      "headroom": null,
+      "note": "no correlation data \u2014 a limit PASS is not 'safe for the book'"
+     }
+    ],
+    "11_pm_decision": "",
+    "policy_version": "fund-2",
+    "snapshot_id": "SNAP-453a5bedb894"
+   },
+   "20261218-NVDA": {
+    "top_flags": [
+     "Aggregate/correlation risk: NOT ASSESSED \u2013 no correlation data"
+    ],
+    "1_ticker_direction_date": "NVDA SHORT \u00b7 2026-12-18 \u00b7 idea age from 2026-12-18",
+    "2_thesis_summary": "The screen flagged NVDA due to its sharply negative 12\u2011month versus 1\u2011month momentum (-11.5%) and a price 28.8% below its 200\u2011day moving average, placing it in the bottom 17% of momentum percentile. The short thesis would work if the down\u2011trend persists, pulling the stock further below the 200\u2011day average.",
+    "3_catalyst": "Continued earnings weakness or a broader tech sector rotation that keeps buying pressure low.",
+    "4_data_points": [
+     {
+      "claim": "momentum_12_1 = -0.1148",
+      "table": "idea_pipeline",
+      "column": "momentum_12_1",
+      "idea_id": "20261218-NVDA",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": -0.1148,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "pct_above_ma200 = -0.2882",
+      "table": "idea_pipeline",
+      "column": "pct_above_ma200",
+      "idea_id": "20261218-NVDA",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": -0.2882,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "mom_percentile = 0.1731",
+      "table": "idea_pipeline",
+      "column": "mom_percentile",
+      "idea_id": "20261218-NVDA",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": 0.1731,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "expected_return = 0.0287",
+      "table": "idea_pipeline",
+      "column": "expected_return",
+      "idea_id": "20261218-NVDA",
+      "snapshot_id": "SNAP-453a5bedb894",
+      "value": 0.0287,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     }
+    ],
+    "5_key_risk": "A surprise earnings beat or macro\u2011driven risk\u2011off rally that drives the stock higher, triggering a short squeeze.",
+    "6_falsifier_exit": "NVDA closing above its 200\u2011day moving average with a positive 12\u20111 momentum reading. \u00b7 exit level 0.12",
+    "7_conviction_proposed": "2 \u2013 Momentum and price gap are strong but could be overridden by earnings surprises.",
+    "8_return_vol_liquidity": {
+     "expected_return": 0.0287,
+     "volatility": 0.8705,
+     "adv_usd": 46855284896.0,
+     "owners": {
+      "expected_return": "analyst (idea_pipeline)",
+      "volatility/adv": "market data owner"
+     }
+    },
+    "9_size": "0.46% NAV (risk-budget sized)",
+    "9_size_pct_nav": 0.4595,
+    "10_limit_report": [
+     {
+      "name": "position size",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 5.0,
+      "headroom": 5.0,
+      "note": ""
+     },
+     {
+      "name": "sector concentration (Information Technology)",
+      "result": "PASS",
+      "usage": 12.7543,
+      "limit": 25.0,
+      "headroom": 12.2457,
+      "note": ""
+     },
+     {
+      "name": "gross exposure",
+      "result": "PASS",
+      "usage": 52.5475,
+      "limit": 150.0,
+      "headroom": 97.4525,
+      "note": ""
+     },
+     {
+      "name": "net exposure",
+      "result": "PASS",
+      "usage": 7.418499999999999,
+      "limit": 50.0,
+      "headroom": 57.4185,
+      "note": ""
+     },
+     {
+      "name": "aggregate/correlation risk",
+      "result": "NOT ASSESSED",
+      "usage": null,
+      "limit": null,
+      "headroom": null,
+      "note": "no correlation data \u2014 a limit PASS is not 'safe for the book'"
+     }
+    ],
+    "11_pm_decision": "",
+    "policy_version": "fund-2",
+    "snapshot_id": "SNAP-453a5bedb894"
+   }
+  }
+ },
+ "analyst_log": [],
+ "analyst_used": "model",
+ "capacity_usd": 930900000.0,
+ "nav_after": 992724.78
+}
