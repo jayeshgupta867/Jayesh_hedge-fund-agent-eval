@@ -52,3 +52,4 @@ date,ticker,action,direction,shares,price,notional,cost,reason,idea_id
 2026-12-16,TXN,BUY,LONG,24.91,273.26,6806.96,6.85,standing rules: memo and book checks passed,20261216-TXN
 2026-12-16,KO,BUY,LONG,354.36,93.14,33005.52,33.16,standing rules: memo and book checks passed,20261216-KO
 2026-12-17,TSLA,SELL SHORT,SHORT,28.29,376.03,-10636.35,10.67,PM delegation: auto-approved flag (analyst: 61.9% of the 12‑1 momentum comes from a single -14.5% drop on 2026‑07‑23),20261217-TSLA
+2026-12-21,EQIX,BUY,LONG,8.74,1055.02,9218.69,9.29,PM delegation: auto-approved flag (analyst: Nearly 30% of the 12‑1 momentum (share_of_momentum_from_one_day=0.297) is driven by a single 10.4% price jump on 2026‑02‑12),20261221-EQIX
