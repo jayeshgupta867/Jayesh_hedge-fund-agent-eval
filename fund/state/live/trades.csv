@@ -53,3 +53,7 @@ date,ticker,action,direction,shares,price,notional,cost,reason,idea_id
 2026-12-16,KO,BUY,LONG,354.36,93.14,33005.52,33.16,standing rules: memo and book checks passed,20261216-KO
 2026-12-17,TSLA,SELL SHORT,SHORT,28.29,376.03,-10636.35,10.67,PM delegation: auto-approved flag (analyst: 61.9% of the 12‑1 momentum comes from a single -14.5% drop on 2026‑07‑23),20261217-TSLA
 2026-12-21,EQIX,BUY,LONG,8.74,1055.02,9218.69,9.29,PM delegation: auto-approved flag (analyst: Nearly 30% of the 12‑1 momentum (share_of_momentum_from_one_day=0.297) is driven by a single 10.4% price jump on 2026‑02‑12),20261221-EQIX
+2026-12-22,NVDA,SELL SHORT,SHORT,50.54,134.93,-6819.28,6.83,PM delegation: auto-approved flag (analyst: 41.5% of the momentum comes from a single day (largest drop -14.01% on 2026-11-20)),20261222-NVDA
+2026-12-23,BA,SELL SHORT,SHORT,130.29,161.19,-21001.47,21.2,standing rules: memo and book checks passed,20261223-BA
+2026-12-23,AAPL,BUY,LONG,78.25,342.43,26793.79,26.84,standing rules: memo and book checks passed,20261223-AAPL
+2026-12-23,AXP,SELL SHORT,SHORT,86.58,302.54,-26192.94,26.39,standing rules: memo and book checks passed,20261223-AXP
