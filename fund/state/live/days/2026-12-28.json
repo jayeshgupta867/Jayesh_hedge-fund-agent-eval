@@ -1,0 +1,763 @@
+{
+ "date": "2026-12-28",
+ "mode": "live",
+ "data_source": "yahoo",
+ "analyst": "groq",
+ "policy_version": "fund-2",
+ "rules_version": "rules-2",
+ "exits": [],
+ "executed": [],
+ "skipped": [
+  {
+   "idea_id": "20261228-XOM",
+   "ticker": "XOM",
+   "reason": "conviction below 3"
+  },
+  {
+   "idea_id": "20261228-ABBV",
+   "ticker": "ABBV",
+   "reason": "conviction below 3"
+  },
+  {
+   "idea_id": "20261228-APD",
+   "ticker": "APD",
+   "reason": "conviction below 3"
+  },
+  {
+   "idea_id": "20261228-SBUX",
+   "ticker": "SBUX",
+   "reason": "conviction below 3"
+  },
+  {
+   "idea_id": "20261228-WFC",
+   "ticker": "WFC",
+   "reason": "conviction below 3"
+  }
+ ],
+ "escalated": [],
+ "auto_approved": [],
+ "approvals": [],
+ "warnings": [
+  "LLY: not marked today (no trusted price), last mark kept"
+ ],
+ "pm_alerts": [],
+ "data_checks": [
+  {
+   "check": "session closed",
+   "result": "PASS",
+   "note": "latest bar 2026-12-28 is a closed session"
+  },
+  {
+   "check": "data freshness",
+   "result": "PASS",
+   "note": "latest bar 0 business day(s) old"
+  },
+  {
+   "check": "glitch scan",
+   "result": "PASS",
+   "note": "105 tickers: no frozen prices, no unconfirmed jumps"
+  }
+ ],
+ "decisions": {
+  "20261228-XOM": {
+   "checks": []
+  },
+  "20261228-ABBV": {
+   "checks": []
+  },
+  "20261228-APD": {
+   "checks": []
+  },
+  "20261228-SBUX": {
+   "checks": []
+  },
+  "20261228-WFC": {
+   "checks": []
+  }
+ },
+ "hedge": {
+  "book_beta_pct": -4.36,
+  "target_pct": 4.36,
+  "before_pct": 1.11,
+  "traded": false,
+  "beta_assumed_1": [
+   "LLY"
+  ],
+  "note": "within the \u00b15% band: no trade",
+  "after_pct": 1.11,
+  "beta_net_after_pct": -3.25
+ },
+ "nav_before_trades": 995263.16,
+ "screen": {
+  "ideas": 7,
+  "vetoed": [],
+  "quarantined": []
+ },
+ "harness": {
+  "status": "AWAITING_GATE2",
+  "stop_reason": "",
+  "snapshot_id": "SNAP-ebc0e4914469",
+  "shortlist": [
+   {
+    "rank": 1,
+    "idea_id": "20261228-XOM",
+    "ticker": "XOM",
+    "direction": "LONG",
+    "sector": "Energy",
+    "score": 1.0836,
+    "conviction": 3,
+    "momentum_12_1": 0.3611,
+    "reason": "Strong upward momentum (0.36) with price just above 200\u2011day MA."
+   },
+   {
+    "rank": 2,
+    "idea_id": "20261228-ABBV",
+    "ticker": "ABBV",
+    "direction": "LONG",
+    "sector": "Health Care",
+    "score": 0.9576,
+    "conviction": 3,
+    "momentum_12_1": 0.3193,
+    "reason": "Solid momentum (0.32) and price 18% above 200\u2011day MA."
+   },
+   {
+    "rank": 3,
+    "idea_id": "20261228-APD",
+    "ticker": "APD",
+    "direction": "LONG",
+    "sector": "Materials",
+    "score": 0.9372,
+    "conviction": 3,
+    "momentum_12_1": 0.3123,
+    "reason": "Decent momentum (0.31) barely above 200\u2011day MA."
+   },
+   {
+    "rank": 4,
+    "idea_id": "20261228-SBUX",
+    "ticker": "SBUX",
+    "direction": "LONG",
+    "sector": "Consumer Discretionary",
+    "score": 0.9144,
+    "conviction": 3,
+    "momentum_12_1": 0.3048,
+    "reason": "Consistent momentum (0.30) with price ~7% above 200\u2011day MA."
+   },
+   {
+    "rank": 5,
+    "idea_id": "20261228-WFC",
+    "ticker": "WFC",
+    "direction": "SHORT",
+    "sector": "Financials",
+    "score": 0.3948,
+    "conviction": 3,
+    "momentum_12_1": -0.1316,
+    "reason": "Negative momentum (-0.13) and price 2.6% below 200\u2011day MA."
+   }
+  ],
+  "exceptions": [],
+  "ideas": {
+   "20261228-XOM": "MEMO_READY",
+   "20261228-ABBV": "MEMO_READY",
+   "20261228-APD": "MEMO_READY",
+   "20261228-SBUX": "MEMO_READY",
+   "20261228-WFC": "MEMO_READY"
+  },
+  "repairs": {},
+  "receipts": [
+   {
+    "tray": "candidates.json",
+    "from": "U2",
+    "to": "S1",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "reasons.json",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "selected.json",
+    "from": "PM",
+    "to": "S1",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "memo_draft_20261228-XOM",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "memo_draft_20261228-ABBV",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "memo_draft_20261228-APD",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "memo_draft_20261228-SBUX",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   },
+   {
+    "tray": "memo_draft_20261228-WFC",
+    "from": "S1",
+    "to": "harness",
+    "result": "PASS",
+    "reason": ""
+   }
+  ],
+  "boundaries": {
+   "S1 DB calls": 0,
+   "S1 files written only allowed types": true,
+   "DB writes": 0,
+   "receipts all PASS": true,
+   "policy version": "fund-2"
+  },
+  "memos": {
+   "20261228-XOM": {
+    "top_flags": [
+     "Aggregate/correlation risk: NOT ASSESSED \u2013 no correlation data"
+    ],
+    "1_ticker_direction_date": "XOM LONG \u00b7 2026-12-28 \u00b7 idea age from 2026-12-28",
+    "2_thesis_summary": "The screen flagged XOM because its 12\u2011month versus 1\u2011month momentum is +36.1% and it sits 3.4% above its 200\u2011day moving average, placing it in the 88th percentile of momentum across the universe. The trade would work if the upward price trend persists and the stock continues to outperform relative to peers.",
+    "3_catalyst": "Sustained upward price movement that keeps the stock above its 200\u2011day average and maintains high relative momentum over the next few months.",
+    "4_data_points": [
+     {
+      "claim": "momentum_12_1 = 0.3611",
+      "table": "idea_pipeline",
+      "column": "momentum_12_1",
+      "idea_id": "20261228-XOM",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.3611,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "pct_above_ma200 = 0.0337",
+      "table": "idea_pipeline",
+      "column": "pct_above_ma200",
+      "idea_id": "20261228-XOM",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.0337,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "mom_percentile = 0.8835",
+      "table": "idea_pipeline",
+      "column": "mom_percentile",
+      "idea_id": "20261228-XOM",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.8835,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "expected_return = 0.0903",
+      "table": "idea_pipeline",
+      "column": "expected_return",
+      "idea_id": "20261228-XOM",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.0903,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     }
+    ],
+    "5_key_risk": "A sharp decline in oil prices or a broader energy sector sell\u2011off that erodes momentum.",
+    "6_falsifier_exit": "If XOM falls back below its 200\u2011day moving average and its 12\u20111 momentum turns negative within the 3\u2011month horizon. \u00b7 exit level -0.12",
+    "7_conviction_proposed": "2 \u2013 Momentum is strong but sector exposure adds moderate uncertainty.",
+    "8_return_vol_liquidity": {
+     "expected_return": 0.0903,
+     "volatility": 0.2729,
+     "adv_usd": 2220412226.0,
+     "owners": {
+      "expected_return": "analyst (idea_pipeline)",
+      "volatility/adv": "market data owner"
+     }
+    },
+    "9_size": "1.47% NAV (risk-budget sized)",
+    "9_size_pct_nav": 1.4657,
+    "10_limit_report": [
+     {
+      "name": "position size",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 5.0,
+      "headroom": 5.0,
+      "note": ""
+     },
+     {
+      "name": "sector concentration (Energy)",
+      "result": "PASS",
+      "usage": 6.2844,
+      "limit": 25.0,
+      "headroom": 18.7156,
+      "note": ""
+     },
+     {
+      "name": "gross exposure",
+      "result": "PASS",
+      "usage": 62.772,
+      "limit": 150.0,
+      "headroom": 87.228,
+      "note": ""
+     },
+     {
+      "name": "net exposure",
+      "result": "PASS",
+      "usage": 5.8552,
+      "limit": 50.0,
+      "headroom": 44.1448,
+      "note": ""
+     },
+     {
+      "name": "aggregate/correlation risk",
+      "result": "NOT ASSESSED",
+      "usage": null,
+      "limit": null,
+      "headroom": null,
+      "note": "no correlation data \u2014 a limit PASS is not 'safe for the book'"
+     }
+    ],
+    "11_pm_decision": "",
+    "policy_version": "fund-2",
+    "snapshot_id": "SNAP-ebc0e4914469"
+   },
+   "20261228-ABBV": {
+    "top_flags": [
+     "Aggregate/correlation risk: NOT ASSESSED \u2013 no correlation data"
+    ],
+    "1_ticker_direction_date": "ABBV LONG \u00b7 2026-12-28 \u00b7 idea age from 2026-12-28",
+    "2_thesis_summary": "The screen flagged ABBV because its 12\u2011month to 1\u2011month momentum is +31.9%, placing it in the 85th percentile of momentum across the universe, and it is trading 18.3% above its 200\u2011day moving average, indicating strong upward bias. The trade would work if the stock sustains its price acceleration and volume remains elevated, allowing the short\u2011term momentum to carry the price higher over the next three months.",
+    "3_catalyst": "Continued price appreciation that keeps the stock above its 200\u2011day moving average while momentum remains in the top quartile of the universe",
+    "4_data_points": [
+     {
+      "claim": "momentum_12_1 = 0.3193",
+      "table": "idea_pipeline",
+      "column": "momentum_12_1",
+      "idea_id": "20261228-ABBV",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.3193,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "pct_above_ma200 = 0.1829",
+      "table": "idea_pipeline",
+      "column": "pct_above_ma200",
+      "idea_id": "20261228-ABBV",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.1829,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "mom_percentile = 0.8544",
+      "table": "idea_pipeline",
+      "column": "mom_percentile",
+      "idea_id": "20261228-ABBV",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.8544,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "expected_return = 0.0798",
+      "table": "idea_pipeline",
+      "column": "expected_return",
+      "idea_id": "20261228-ABBV",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.0798,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     }
+    ],
+    "5_key_risk": "A reversal in sector sentiment or a negative earnings surprise could trigger a sharp pullback, eroding the momentum premium",
+    "6_falsifier_exit": "If the stock falls back below its 200\u2011day moving average and its 12\u20111 momentum ratio drops below 0.20 within the next three months \u00b7 exit level -0.1",
+    "7_conviction_proposed": "2 \u2013 Momentum is strong but the health\u2011care sector can be volatile on news, so moderate confidence",
+    "8_return_vol_liquidity": {
+     "expected_return": 0.0798,
+     "volatility": 0.2129,
+     "adv_usd": 1657380194.0,
+     "owners": {
+      "expected_return": "analyst (idea_pipeline)",
+      "volatility/adv": "market data owner"
+     }
+    },
+    "9_size": "1.88% NAV (risk-budget sized)",
+    "9_size_pct_nav": 1.8788,
+    "10_limit_report": [
+     {
+      "name": "position size",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 5.0,
+      "headroom": 5.0,
+      "note": ""
+     },
+     {
+      "name": "sector concentration (Health Care)",
+      "result": "PASS",
+      "usage": 9.981100000000001,
+      "limit": 25.0,
+      "headroom": 15.0189,
+      "note": ""
+     },
+     {
+      "name": "gross exposure",
+      "result": "PASS",
+      "usage": 62.772,
+      "limit": 150.0,
+      "headroom": 87.228,
+      "note": ""
+     },
+     {
+      "name": "net exposure",
+      "result": "PASS",
+      "usage": 5.8552,
+      "limit": 50.0,
+      "headroom": 44.1448,
+      "note": ""
+     },
+     {
+      "name": "aggregate/correlation risk",
+      "result": "NOT ASSESSED",
+      "usage": null,
+      "limit": null,
+      "headroom": null,
+      "note": "no correlation data \u2014 a limit PASS is not 'safe for the book'"
+     }
+    ],
+    "11_pm_decision": "",
+    "policy_version": "fund-2",
+    "snapshot_id": "SNAP-ebc0e4914469"
+   },
+   "20261228-APD": {
+    "top_flags": [
+     "Aggregate/correlation risk: NOT ASSESSED \u2013 no correlation data"
+    ],
+    "1_ticker_direction_date": "APD LONG \u00b7 2026-12-28 \u00b7 idea age from 2026-12-28",
+    "2_thesis_summary": "The screen flagged APD because its 12\u2011month versus 1\u2011month momentum is strong at +31.2% and it sits just above its 200\u2011day moving average, placing it in the 83rd percentile of momentum across the universe. The trade would work if the upward price pressure continues, allowing the stock to ride its relative strength over the next three months.",
+    "3_catalyst": "Sustained price appreciation that keeps the stock above its 200\u2011day moving average and pushes the 12\u20111 momentum higher",
+    "4_data_points": [
+     {
+      "claim": "momentum_12_1 = 0.3123",
+      "table": "idea_pipeline",
+      "column": "momentum_12_1",
+      "idea_id": "20261228-APD",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.3123,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "pct_above_ma200 = 0.0092",
+      "table": "idea_pipeline",
+      "column": "pct_above_ma200",
+      "idea_id": "20261228-APD",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.0092,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "mom_percentile = 0.835",
+      "table": "idea_pipeline",
+      "column": "mom_percentile",
+      "idea_id": "20261228-APD",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.835,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "expected_return = 0.0781",
+      "table": "idea_pipeline",
+      "column": "expected_return",
+      "idea_id": "20261228-APD",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.0781,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     }
+    ],
+    "5_key_risk": "A sharp pullback in materials demand or broader market sell\u2011off that drives the price below the 200\u2011day average, eroding momentum",
+    "6_falsifier_exit": "If the price falls below the 200\u2011day moving average within the next three months, the momentum signal is invalidated \u00b7 exit level -0.1",
+    "7_conviction_proposed": "2 \u2013 Momentum is strong but the margin above the 200\u2011day average is thin, warranting moderate confidence",
+    "8_return_vol_liquidity": {
+     "expected_return": 0.0781,
+     "volatility": 0.2165,
+     "adv_usd": 306688852.0,
+     "owners": {
+      "expected_return": "analyst (idea_pipeline)",
+      "volatility/adv": "market data owner"
+     }
+    },
+    "9_size": "1.85% NAV (risk-budget sized)",
+    "9_size_pct_nav": 1.8476,
+    "10_limit_report": [
+     {
+      "name": "position size",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 5.0,
+      "headroom": 5.0,
+      "note": ""
+     },
+     {
+      "name": "sector concentration (Materials)",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 25.0,
+      "headroom": 25.0,
+      "note": ""
+     },
+     {
+      "name": "gross exposure",
+      "result": "PASS",
+      "usage": 62.772,
+      "limit": 150.0,
+      "headroom": 87.228,
+      "note": ""
+     },
+     {
+      "name": "net exposure",
+      "result": "PASS",
+      "usage": 5.8552,
+      "limit": 50.0,
+      "headroom": 44.1448,
+      "note": ""
+     },
+     {
+      "name": "aggregate/correlation risk",
+      "result": "NOT ASSESSED",
+      "usage": null,
+      "limit": null,
+      "headroom": null,
+      "note": "no correlation data \u2014 a limit PASS is not 'safe for the book'"
+     }
+    ],
+    "11_pm_decision": "",
+    "policy_version": "fund-2",
+    "snapshot_id": "SNAP-ebc0e4914469"
+   },
+   "20261228-SBUX": {
+    "top_flags": [
+     "Aggregate/correlation risk: NOT ASSESSED \u2013 no correlation data"
+    ],
+    "1_ticker_direction_date": "SBUX LONG \u00b7 2026-12-28 \u00b7 idea age from 2026-12-28",
+    "2_thesis_summary": "The screen flagged SBUX due to a strong 12\u2011month versus 1\u2011month momentum of ~30% and a price trading ~7% above its 200\u2011day average, placing it in the 83rd percentile of momentum across the universe. The trade would work if this upward bias persists, delivering the projected ~7.6% return over the next three months.",
+    "3_catalyst": "Sustained price appreciation that keeps the stock above its 200\u2011day moving average while momentum remains positive and volume stays elevated.",
+    "4_data_points": [
+     {
+      "claim": "momentum_12_1 = 0.3048",
+      "table": "idea_pipeline",
+      "column": "momentum_12_1",
+      "idea_id": "20261228-SBUX",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.3048,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "pct_above_ma200 = 0.0695",
+      "table": "idea_pipeline",
+      "column": "pct_above_ma200",
+      "idea_id": "20261228-SBUX",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.0695,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "mom_percentile = 0.8252",
+      "table": "idea_pipeline",
+      "column": "mom_percentile",
+      "idea_id": "20261228-SBUX",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.8252,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "expected_return = 0.0762",
+      "table": "idea_pipeline",
+      "column": "expected_return",
+      "idea_id": "20261228-SBUX",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.0762,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     }
+    ],
+    "5_key_risk": "A rapid reversal in momentum causing the price to slip below the 200\u2011day average, eroding the upside.",
+    "6_falsifier_exit": "If SBUX\u2019s 12\u2011month/1\u2011month momentum turns negative and the price falls below the 200\u2011day moving average within the three\u2011month horizon. \u00b7 exit level -0.12",
+    "7_conviction_proposed": "2 \u2013 Momentum is strong but could decay, so a moderate conviction is appropriate.",
+    "8_return_vol_liquidity": {
+     "expected_return": 0.0762,
+     "volatility": 0.2833,
+     "adv_usd": 790147526.0,
+     "owners": {
+      "expected_return": "analyst (idea_pipeline)",
+      "volatility/adv": "market data owner"
+     }
+    },
+    "9_size": "1.41% NAV (risk-budget sized)",
+    "9_size_pct_nav": 1.4119,
+    "10_limit_report": [
+     {
+      "name": "position size",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 5.0,
+      "headroom": 5.0,
+      "note": ""
+     },
+     {
+      "name": "sector concentration (Consumer Discretionary)",
+      "result": "PASS",
+      "usage": 8.4139,
+      "limit": 25.0,
+      "headroom": 16.5861,
+      "note": ""
+     },
+     {
+      "name": "gross exposure",
+      "result": "PASS",
+      "usage": 62.772,
+      "limit": 150.0,
+      "headroom": 87.228,
+      "note": ""
+     },
+     {
+      "name": "net exposure",
+      "result": "PASS",
+      "usage": 5.8552,
+      "limit": 50.0,
+      "headroom": 44.1448,
+      "note": ""
+     },
+     {
+      "name": "aggregate/correlation risk",
+      "result": "NOT ASSESSED",
+      "usage": null,
+      "limit": null,
+      "headroom": null,
+      "note": "no correlation data \u2014 a limit PASS is not 'safe for the book'"
+     }
+    ],
+    "11_pm_decision": "",
+    "policy_version": "fund-2",
+    "snapshot_id": "SNAP-ebc0e4914469"
+   },
+   "20261228-WFC": {
+    "top_flags": [
+     "Aggregate/correlation risk: NOT ASSESSED \u2013 no correlation data"
+    ],
+    "1_ticker_direction_date": "WFC SHORT \u00b7 2026-12-28 \u00b7 idea age from 2026-12-28",
+    "2_thesis_summary": "The screen flagged WFC because its 12\u2011month versus 1\u2011month momentum is sharply negative (-13.2%) and the stock trades below its 200\u2011day average (-2.6%), putting it in the bottom 17% of momentum universe. The short would work if this weakness persists and the price continues to decline, delivering the modest expected return.",
+    "3_catalyst": "A deterioration in credit quality or a downgrade of the bank\u2019s outlook that pushes earnings expectations lower, reinforcing the downtrend.",
+    "4_data_points": [
+     {
+      "claim": "momentum_12_1 = -0.1316",
+      "table": "idea_pipeline",
+      "column": "momentum_12_1",
+      "idea_id": "20261228-WFC",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": -0.1316,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "pct_above_ma200 = -0.0261",
+      "table": "idea_pipeline",
+      "column": "pct_above_ma200",
+      "idea_id": "20261228-WFC",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": -0.0261,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "mom_percentile = 0.165",
+      "table": "idea_pipeline",
+      "column": "mom_percentile",
+      "idea_id": "20261228-WFC",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.165,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     },
+     {
+      "claim": "expected_return = 0.0329",
+      "table": "idea_pipeline",
+      "column": "expected_return",
+      "idea_id": "20261228-WFC",
+      "snapshot_id": "SNAP-ebc0e4914469",
+      "value": 0.0329,
+      "label": "source: analyst's pipeline row \u2013 not independent evidence"
+     }
+    ],
+    "5_key_risk": "A surprise earnings beat or rapid rate\u2011cut environment that lifts financial stocks, causing a price rally.",
+    "6_falsifier_exit": "If within three months the price climbs back above its 200\u2011day moving average and its 12\u20111 momentum turns positive. \u00b7 exit level 0.1",
+    "7_conviction_proposed": "2 \u2013 Momentum and price gap are clear but the expected return is modest.",
+    "8_return_vol_liquidity": {
+     "expected_return": 0.0329,
+     "volatility": 0.2395,
+     "adv_usd": 1075168281.0,
+     "owners": {
+      "expected_return": "analyst (idea_pipeline)",
+      "volatility/adv": "market data owner"
+     }
+    },
+    "9_size": "1.67% NAV (risk-budget sized)",
+    "9_size_pct_nav": 1.6701,
+    "10_limit_report": [
+     {
+      "name": "position size",
+      "result": "PASS",
+      "usage": 0.0,
+      "limit": 5.0,
+      "headroom": 5.0,
+      "note": ""
+     },
+     {
+      "name": "sector concentration (Financials)",
+      "result": "PASS",
+      "usage": 2.6693,
+      "limit": 25.0,
+      "headroom": 22.3307,
+      "note": ""
+     },
+     {
+      "name": "gross exposure",
+      "result": "PASS",
+      "usage": 62.772,
+      "limit": 150.0,
+      "headroom": 87.228,
+      "note": ""
+     },
+     {
+      "name": "net exposure",
+      "result": "PASS",
+      "usage": 5.8552,
+      "limit": 50.0,
+      "headroom": 55.8552,
+      "note": ""
+     },
+     {
+      "name": "aggregate/correlation risk",
+      "result": "NOT ASSESSED",
+      "usage": null,
+      "limit": null,
+      "headroom": null,
+      "note": "no correlation data \u2014 a limit PASS is not 'safe for the book'"
+     }
+    ],
+    "11_pm_decision": "",
+    "policy_version": "fund-2",
+    "snapshot_id": "SNAP-ebc0e4914469"
+   }
+  }
+ },
+ "analyst_log": [],
+ "analyst_used": "model",
+ "capacity_usd": 815800000.0,
+ "nav_after": 995263.16
+}
