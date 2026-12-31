@@ -57,3 +57,4 @@ date,ticker,action,direction,shares,price,notional,cost,reason,idea_id
 2026-12-23,BA,SELL SHORT,SHORT,130.29,161.19,-21001.47,21.2,standing rules: memo and book checks passed,20261223-BA
 2026-12-23,AAPL,BUY,LONG,78.25,342.43,26793.79,26.84,standing rules: memo and book checks passed,20261223-AAPL
 2026-12-23,AXP,SELL SHORT,SHORT,86.58,302.54,-26192.94,26.39,standing rules: memo and book checks passed,20261223-AXP
+2026-12-30,MU,SELL,LONG,5.19,698.22,-3620.52,3.62,stop loss (-12.9% price move),20261216-MU
